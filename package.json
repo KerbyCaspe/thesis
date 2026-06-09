@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.8.0",
+    "nodemailer": "^8.0.7",
+    "recharts": "^3.8.1",
+    "resend": "^6.12.2",
+    "sweetalert2": "^11.26.24"
+  }
+}
