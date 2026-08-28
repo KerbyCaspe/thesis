@@ -43,8 +43,8 @@ function getCurrentClient() {
 }
 
 const PAX_RATE = 400;
-const PER_PAX_EVENT_TYPES = ["Birthday", "Anniversary", "Baptismal"];
-const PACKAGE_EVENT_TYPES = ["Wedding", "Debut"];
+const PER_PAX_EVENT_TYPES = ["Anniversary", "Baptismal"];
+const PACKAGE_EVENT_TYPES = ["Wedding", "Debut", "Birthday", "Christening"];
 const PER_PAX_PACKAGE_LABEL = "Per Pax Catering";
 const dynamicPerPaxPackages = [
     {
@@ -56,7 +56,6 @@ const dynamicPerPaxPackages = [
         includedPax: null,
         features: [
             "Flexible Catering Setup",
-            "Classic Menu Selection",
             "Basic Buffet Setup",
             "Complete Cutleries",
             "Food Attendants",
@@ -71,7 +70,6 @@ const dynamicPerPaxPackages = [
         includedPax: null,
         features: [
             "Flexible Catering Setup",
-            "Classic Menu Selection",
             "Basic Buffet Setup",
             "Complete Cutleries",
             "Food Attendants",
@@ -86,129 +84,9 @@ const dynamicPerPaxPackages = [
         includedPax: null,
         features: [
             "Flexible Catering Setup",
-            "Classic Menu Selection",
             "Basic Buffet Setup",
             "Complete Cutleries",
             "Food Attendants",
-        ],
-    },
-];
-
-const debutPackages = [
-    {
-        id: "classic-debut",
-        name: "Classic Debut",
-        eventType: "Debut",
-        pricingType: "fixed",
-        price: 48000,
-        includedPax: 100,
-        features: [
-            "Elegant Stage Backdrop",
-            "Debutante’s Elegant Couch",
-            "Red Carpet on the Aisle",
-            "Flower Arch",
-            "18 Candles Standee",
-            "3 Main Course",
-            "Soup / Pasta / Salad / Dessert",
-            "Bottomless Iced Tea & Purified Water",
-            "Complete Catering Set-up",
-            "Tiffany Chairs with Cushion and Ribbons",
-            "Round Tables with Cloth & Centerpiece",
-            "Buffet Table with Chafing Dishes",
-            "Cake & Gift Table Setup",
-            "Complete Cutleries",
-            "Waiters & Food Attendants",
-            "18 Fresh Stemmed Roses",
-            "18 Candles",
-        ],
-    },
-    {
-        id: "rising-star-debut",
-        name: "Rising Star Package",
-        eventType: "Debut",
-        pricingType: "fixed",
-        price: 55000,
-        includedPax: 100,
-        features: [
-            "Elegant Stage Backdrop with Name",
-            "Debutante’s Couch",
-            "Red Carpet",
-            "Flower Arch",
-            "18 Candles Standee",
-            "3 Main Course",
-            "Soup / Pasta / Salad / Dessert",
-            "Bottomless Drinks",
-            "Complete Catering Set-up",
-            "Tiffany Chairs",
-            "Buffet & Table Setup",
-            "Waiters & Attendants",
-            "18 Roses",
-            "18 Candles",
-            "Wine for Toasting",
-            "Basic Sounds and Lights",
-        ],
-    },
-    {
-        id: "all-star-debut",
-        name: "All Star Debut Package",
-        eventType: "Debut",
-        pricingType: "fixed",
-        price: 70000,
-        includedPax: 100,
-        features: [
-            "Elegant Stage Backdrop with Name",
-            "Debutante’s Couch",
-            "Red Carpet",
-            "Flower Arch",
-            "18 Candles Standee",
-            "3 Main Course",
-            "Full Catering Setup",
-            "Bottomless Drinks",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "18 Roses",
-            "18 Candles",
-            "Wine for Toasting",
-            "2-tier Debut Cake",
-            "Photobooth (2 hrs)",
-            "Customized Sintra Board",
-            "Host with Program",
-            "Sounds and Lights",
-        ],
-    },
-    {
-        id: "diamond-elite-debut",
-        name: "Diamond Elite Debut Package",
-        eventType: "Debut",
-        pricingType: "fixed",
-        price: 80000,
-        includedPax: 100,
-        features: [
-            "Elegant Backdrop with Name",
-            "Debutante Couch",
-            "Red Carpet",
-            "Flower Arch",
-            "18 Candles Standee",
-            "4 Main Course",
-            "Soup / Pasta / Salad / Dessert",
-            "Bottomless Drinks",
-            "Complete Catering Setup",
-            "Tiffany Chairs",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "18 Roses",
-            "18 Candles",
-            "Wine for Toasting",
-            "2-tier Cake",
-            "Photobooth",
-            "Customized Sintra Board",
-            "Host with Program",
-            "Sounds and Lights",
-            "Projector with Screen",
-            "Sweets Table",
-            "Program Coordinator",
-            "Debut Assistant",
-            "Free use of Mannequin",
         ],
     },
 ];
@@ -222,22 +100,15 @@ const weddingPackages = [
         price: 58000,
         includedPax: 100,
         features: [
-            "2 Main Course",
-            "Soup / Pasta / Salad / Dessert",
-            "Round Tables with Cloth",
-            "Charger Plates (VIP)",
-            "Buffet Table Setup",
-            "Complete Cutleries",
-            "Waiters & Food Attendants",
-            "Bottomless Drinks",
-            "Elegant Couch",
-            "Red Carpet",
-            "Wedding Arch",
-            "Backdrop",
-            "Photo Booth (2 hrs)",
-            "Host with Program",
-            "Free Dove",
-            "Free Bottle of Wine",
+            "2 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Basic table centerpiece",
+            "Standard backdrop",
         ],
     },
     {
@@ -248,20 +119,16 @@ const weddingPackages = [
         price: 65000,
         includedPax: 100,
         features: [
-            "2 Main Course",
-            "Soup / Pasta / Dessert",
-            "Table Setup",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "Bottomless Drinks",
-            "Sounds & Lights",
-            "Speakers",
-            "Wireless Microphones",
-            "DJ",
-            "Photobooth (2 hrs)",
-            "Host with Program",
-            "Free Dove",
-            "Free Bottle of Wine",
+            "3 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Flower centerpiece",
+            "Elegant backdrop",
+            "Cake",
         ],
     },
     {
@@ -272,21 +139,17 @@ const weddingPackages = [
         price: 75000,
         includedPax: 100,
         features: [
-            "3 Main Course",
-            "Full Catering Setup",
-            "VIP Charger Plates",
-            "Buffet Setup",
-            "Complete Cutleries",
-            "Waiters & Staff",
-            "Bottomless Drinks",
-            "Sounds & Lights",
-            "Host with Program",
-            "Photo Coverage",
-            "Unlimited Shots",
-            "Flashdrive",
-            "Cake (2-tier)",
-            "Free Dove",
-            "Free Wine",
+            "4 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Premium flower centerpiece",
+            "Themed backdrop",
+            "Cake",
+            "Photobooth",
         ],
     },
     {
@@ -297,21 +160,19 @@ const weddingPackages = [
         price: 82000,
         includedPax: 100,
         features: [
-            "3 Main Course",
-            "Full Catering Setup",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "Bottomless Drinks",
-            "Sounds & Lights",
-            "Host",
-            "Photo Coverage",
-            "Photobooth",
+            "5 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Premium flower centerpiece",
+            "Themed backdrop",
             "Cake",
-            "HMUA (Hair & Make-up)",
-            "Grooming",
-            "Free Dove",
-            "Free Wine",
-            "Free Sash",
+            "Photobooth",
+            "Host",
+            "Lights and sounds",
         ],
     },
     {
@@ -322,28 +183,444 @@ const weddingPackages = [
         price: 90000,
         includedPax: 100,
         features: [
-            "3 Main Course",
-            "Full Catering Setup",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "Bottomless Drinks",
-            "Sounds & Lights",
-            "Host",
-            "Photo & Video Coverage",
-            "MTV Highlights",
-            "Photobooth",
+            "6 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Premium flower centerpiece",
+            "Themed backdrop",
             "Cake",
-            "HMUA",
-            "Grooming",
-            "Free Dove",
-            "Free Wine",
-            "Free Sash",
-            "Free Mannequin",
+            "Photobooth",
+            "Host",
+            "Lights and sounds",
+            "Photographer",
+            "Videographer",
         ],
     },
 ];
 
-const classicMenus = ["Classic A", "Classic B", "Classic C", "Classic D"];
+const kiddiePackages = [
+    {
+        id: "premium-kiddie",
+        name: "Premium Kiddie Party Package",
+        eventType: "Birthday",
+        pricingType: "fixed",
+        price: 88000,
+        includedPax: 100,
+        features: [
+            "Kiddie setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "30 kiddie chairs and tables",
+            "Kids' menu: spaghetti, fried chicken, hotdog with mallows, dessert, rice, drinks",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Lights and sounds with DJ",
+            "Clown, magician, or host",
+            "Two-hour unlimited photobooth",
+            "Two-tier themed cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer",
+            "MTV highlights with free aerial shots",
+            "Same-day edit video",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Two on-the-day coordinators",
+            "30 pieces of loot bags",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Number standee",
+            "Sintra board",
+            "Happy Birthday neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+    {
+        id: "ultimate-kiddie",
+        name: "Ultimate Kiddie Party Package",
+        eventType: "Birthday",
+        pricingType: "fixed",
+        price: 75000,
+        includedPax: 100,
+        features: [
+            "Kiddie setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "30 kiddie chairs and tables",
+            "Kids' menu: spaghetti, fried chicken, hotdog with mallows, dessert, rice, drinks",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Lights and sounds with DJ",
+            "Clown, magician, or host",
+            "Two-hour unlimited photobooth",
+            "Two-tier themed cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer with free aerial shots",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "On-the-day coordinator",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Number standee",
+            "Sintra board",
+            "Happy Birthday neon light signage",
+            "Food tasting",
+            "Free transportation around Dasmariñas",
+        ],
+    },
+    {
+        id: "supreme-kiddie",
+        name: "Supreme Kiddie Party Package",
+        eventType: "Birthday",
+        pricingType: "fixed",
+        price: 52000,
+        includedPax: 100,
+        features: [
+            "Kiddie setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "30 kiddie chairs and tables",
+            "Kids' menu: spaghetti, fried chicken, hotdog with mallows, dessert, rice, drinks",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Lights and sounds with DJ",
+            "Clown, magician, or host",
+            "Two-hour unlimited photobooth",
+            "On-the-day coordinator",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Number standee",
+            "Happy Birthday neon light signage",
+            "Food tasting",
+            "Free transportation around Dasmariñas",
+        ],
+    },
+    {
+        id: "classic-kiddie",
+        name: "Classic Kiddie Party Package",
+        eventType: "Birthday",
+        pricingType: "fixed",
+        price: 40000,
+        includedPax: 100,
+        features: [
+            "Kiddie setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "30 kiddie chairs and tables",
+            "Kids' menu: spaghetti, fried chicken, hotdog with mallows, dessert, rice, drinks",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Number standee",
+            "Happy Birthday neon light signage",
+            "Food tasting",
+            "Free transportation around Dasmariñas",
+        ],
+    },
+];
+
+const christeningPackages = [
+    {
+        id: "supreme-christening",
+        name: "Supreme Christening Package",
+        eventType: "Christening",
+        pricingType: "fixed",
+        price: 81000,
+        includedPax: 100,
+        features: [
+            "Complete catering setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Two-hour unlimited photobooth",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer with MTV highlights",
+            "Two-tier thematic cake",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+    {
+        id: "deluxe-christening",
+        name: "Deluxe Christening Package",
+        eventType: "Christening",
+        pricingType: "fixed",
+        price: 53000,
+        includedPax: 100,
+        features: [
+            "Complete catering setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Two-hour unlimited photobooth",
+            "On-the-day photographer with pre-photoshoot",
+            "One-tier thematic cake",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+];
+
+const debutPackages = [
+    {
+        id: "diamond-debut",
+        name: "Diamond Debut Package",
+        eventType: "Debut",
+        pricingType: "fixed",
+        price: 135000,
+        includedPax: 100,
+        features: [
+            "Complete debut setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "Two on-the-day coordinators",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Two-hour unlimited mobile bar",
+            "Two-tier thematic cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer with same-day edit video",
+            "Aerial shot",
+            "Hair and makeup artist",
+            "LED wall (9 × 12 feet)",
+            "Free use of mannequin",
+            "Sintra board or welcome board",
+            "18 artificial lighted candles",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+    {
+        id: "platinum-debut",
+        name: "Platinum Debut Package",
+        eventType: "Debut",
+        pricingType: "fixed",
+        price: 120000,
+        includedPax: 100,
+        features: [
+            "Complete debut setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "Two on-the-day coordinators",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Two-hour unlimited mobile bar",
+            "Two-tier thematic cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer with same-day edit video",
+            "Aerial shot",
+            "Hair and makeup artist",
+            "AVP projector with white screen",
+            "Free use of mannequin",
+            "Sintra board or welcome board",
+            "18 artificial lighted candles",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+    {
+        id: "gold-debut",
+        name: "Gold Debut Package",
+        eventType: "Debut",
+        pricingType: "fixed",
+        price: 105000,
+        includedPax: 100,
+        features: [
+            "Complete debut setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "Two on-the-day coordinators",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Two-hour unlimited mobile bar",
+            "Two-tier thematic cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer",
+            "MTV highlights with free aerial shot",
+            "Free use of mannequin",
+            "Sintra board or welcome board",
+            "18 artificial lighted candles",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+    {
+        id: "classic-debut",
+        name: "Classic Debut Package",
+        eventType: "Debut",
+        pricingType: "fixed",
+        price: 62000,
+        includedPax: 100,
+        features: [
+            "Complete debut setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "On-the-day coordinator",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Free use of mannequin",
+            "18 artificial lighted candles",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+];
 
 const addOns = [
     { name: "Lights and Sounds", price: 4000 },
@@ -355,8 +632,28 @@ const addOns = [
     { name: "Clown", price: 3000 },
 ];
 
+const customInclusionsPricing = {
+    "Additional Main Course": 2000,
+    "Extra Dessert": 1500,
+    "Additional Beverage": 1000,
+    "Extra Table Setup": 500,
+    "Additional Chairs": 100,
+    "Extra Decorations": 3000,
+    "Additional Lighting": 2500,
+    "Sound System Upgrade": 4000,
+    "Photographer": 5000,
+    "Videographer": 8000,
+    "Live Band": 15000,
+    "DJ Services": 3500,
+    "Flower Arrangements": 2000,
+    "Cake Tier Upgrade": 1500,
+    "Custom Backdrop": 3500,
+};
+
 const fallbackPackages = [
     ...debutPackages,
+    ...kiddiePackages,
+    ...christeningPackages,
     ...weddingPackages,
 ];
 
@@ -364,7 +661,7 @@ function getApiBaseUrl() {
     const envUrl = import.meta.env.VITE_API_URL?.trim();
 
     if (!envUrl) {
-        return "https://ebitscatering-production.up.railway.app/api";
+        return "http://localhost:8080/api";
     }
 
     const cleaned = envUrl.replace(/\/+$/, "");
@@ -401,7 +698,7 @@ function normalizeEventType(value, packageName = "") {
         if (lowered.includes("birthday")) return "Birthday";
         if (lowered.includes("anniversary")) return "Anniversary";
         if (lowered.includes("baptismal")) return "Baptismal";
-        if (lowered.includes("classic menu") || lowered.includes("menu")) return "Classic Menu";
+        if (lowered.includes("christening")) return "Christening";
         if (lowered.includes("add")) return "Add-on";
         return raw.charAt(0).toUpperCase() + raw.slice(1);
     }
@@ -412,7 +709,7 @@ function normalizeEventType(value, packageName = "") {
     if (name.includes("birthday")) return "Birthday";
     if (name.includes("anniversary")) return "Anniversary";
     if (name.includes("baptismal")) return "Baptismal";
-    if (name.includes("classic menu") || name.includes("menu")) return "Classic Menu";
+    if (name.includes("christening")) return "Christening";
     if (name.includes("add")) return "Add-on";
 
     return "";
@@ -676,8 +973,8 @@ function Quotation({ mode = "public" }) {
         venue: "",
         guests: "",
         packageType: "",
-        classicMenu: "",
         addOns: [],
+        customInclusions: [],
         themePreference: "",
         specialRequests: "",
     });
@@ -773,17 +1070,6 @@ function Quotation({ mode = "public" }) {
         );
     }, [formData.packageType, formData.eventType, livePackages]);
 
-    const liveClassicMenus = useMemo(() => {
-        const filtered = packagesFromAPI.filter((item) => {
-            const group = String(item.eventType || item.packageGroup || item.category || "").toLowerCase();
-            return group.includes("classic menu") || group.includes("menu");
-        });
-
-        if (filtered.length === 0) return classicMenus;
-
-        return filtered.map((item) => item.name).filter(Boolean);
-    }, [packagesFromAPI]);
-
     const liveAddOns = useMemo(() => {
         const filtered = packagesFromAPI.filter((item) => {
             const group = String(item.eventType || item.packageGroup || item.category || "").toLowerCase();
@@ -804,6 +1090,12 @@ function Quotation({ mode = "public" }) {
             return sum + Number(matched?.price || 0);
         }, 0);
     }, [formData.addOns, liveAddOns]);
+
+    const customInclusionsTotal = useMemo(() => {
+        return formData.customInclusions.reduce((sum, itemName) => {
+            return sum + Number(customInclusionsPricing[itemName] || 0);
+        }, 0);
+    }, [formData.customInclusions]);
 
     const guestCount = Number(formData.guests || 0);
     const isPerPaxEvent = PER_PAX_EVENT_TYPES.includes(formData.eventType);
@@ -838,7 +1130,7 @@ function Quotation({ mode = "public" }) {
         return basePrice + excessCost;
     }, [isPerPaxEvent, selectedPackage, guestCount, excessCost]);
 
-    const estimatedTotal = packagePrice + addOnsTotal;
+    const estimatedTotal = packagePrice + addOnsTotal + customInclusionsTotal;
 
     const packageCoverageText = useMemo(() => {
         if (isPerPaxEvent) {
@@ -938,9 +1230,15 @@ function Quotation({ mode = "public" }) {
         const { name, value } = e.target;
 
         setFormData((prev) => {
+            let processedValue = value;
+
+            if (name === "contactNumber") {
+                processedValue = value.replace(/[^0-9+]/g, "");
+            }
+
             const updated = {
                 ...prev,
-                [name]: value,
+                [name]: processedValue,
             };
 
             if (name === "eventType") {
@@ -1033,10 +1331,30 @@ function Quotation({ mode = "public" }) {
                 .trim()
                 .toLowerCase();
 
-            const quotationId = `Q${Date.now()}`;
+            let emailVerificationToken = "";
+            const verificationConfig =
+                await quotationService.getEmailVerificationConfig().catch(() => ({
+                    required: false,
+                }));
+
+            if (verificationConfig?.required) {
+                await quotationService.requestEmailVerification(normalizedEmail);
+                const verificationCode = window.prompt(
+                    `Enter the 6-digit verification code sent to ${normalizedEmail}`
+                );
+
+                if (!verificationCode) {
+                    throw new Error("Email verification is required.");
+                }
+
+                const verification = await quotationService.verifyEmailCode(
+                    normalizedEmail,
+                    verificationCode.trim()
+                );
+                emailVerificationToken = verification?.verificationToken || "";
+            }
 
             const payload = {
-                quotation_id: quotationId,
                 owner_email: normalizedEmail,
                 owner_name:
                     (isClientMode ? currentClientData.name : formData.fullName) || "Client",
@@ -1053,7 +1371,6 @@ function Quotation({ mode = "public" }) {
                 venue: formData.venue,
                 guests: Number(formData.guests || 0),
                 package_type: isPerPaxEvent ? PER_PAX_PACKAGE_LABEL : formData.packageType,
-                classic_menu: formData.classicMenu || null,
                 add_ons: formData.addOns,
                 theme_preference: formData.themePreference || null,
                 special_requests: formData.specialRequests || null,
@@ -1065,14 +1382,26 @@ function Quotation({ mode = "public" }) {
                 rate_per_pax: isPerPaxEvent ? PAX_RATE : selectedPackage?.ratePerPax || null,
                 excess_guests: isPerPaxEvent ? 0 : Number(excessGuests || 0),
                 excess_cost: isPerPaxEvent ? 0 : Number(excessCost || 0),
-                package_inclusions: isPerPaxEvent ? [] : selectedPackage?.features || [],
+                package_inclusions: isPerPaxEvent ? formData.customInclusions : [...(selectedPackage?.features || []), ...formData.customInclusions],
                 status: "Pending",
+                email_verification_token: emailVerificationToken || undefined,
             };
 
-            await quotationService.createQuotation(payload);
+            const createdQuotation = await quotationService.createQuotation(payload);
+            const createdId = createdQuotation?.id || createdQuotation?.insertId;
+            const quotationId =
+                createdQuotation?.quotationId ||
+                createdQuotation?.trackingCode ||
+                (createdId ? `Q${String(createdId).padStart(5, "0")}` : "");
+
+            if (!createdId || !quotationId) {
+                throw new Error("The quotation was saved, but its tracking ID was not returned.");
+            }
 
             setSubmittedQuotation({
                 quotationId,
+                emailSent: Boolean(createdQuotation?.emailSent),
+                email: normalizedEmail,
                 fullName: payload.full_name,
                 eventType: payload.event_type,
                 status: payload.status,
@@ -1091,7 +1420,11 @@ function Quotation({ mode = "public" }) {
 
     const handleViewMyQuotations = () => {
         setShowSuccessModal(false);
-        navigate("/client/quotations");
+        const params = new URLSearchParams({
+            email: submittedQuotation?.email || "",
+            id: submittedQuotation?.quotationId || "",
+        });
+        navigate(`/track-quotation?${params.toString()}`);
     };
 
     const handleBackAfterSubmit = () => {
@@ -1213,7 +1546,6 @@ function Quotation({ mode = "public" }) {
                                     <SummaryRow label="Event Schedule" value={getScheduleLabel(formData.eventStartTime, formData.eventEndTime)} multiLine isDark={isDark} />
                                     <SummaryRow label="Selected Package" value={formData.packageType || "Not selected"} multiLine isDark={isDark} />
                                     <SummaryRow label="Package Coverage" value={packageCoverageText} multiLine isDark={isDark} />
-                                    <SummaryRow label="Classic Menu" value={formData.classicMenu || "Not selected"} isDark={isDark} />
                                     <SummaryRow label="Package Price" value={packagePrice ? formatCurrency(packagePrice) : "—"} isDark={isDark} />
 
                                     {!isPerPaxPackage && excessGuests > 0 && (
@@ -1224,6 +1556,10 @@ function Quotation({ mode = "public" }) {
                                     )}
 
                                     <SummaryRow label="Add-ons Total" value={addOnsTotal ? formatCurrency(addOnsTotal) : "₱0"} isDark={isDark} />
+
+                                    {formData.customInclusions.length > 0 && (
+                                        <SummaryRow label="Custom Inclusions Total" value={formatCurrency(customInclusionsTotal)} isDark={isDark} />
+                                    )}
 
                                     <div
                                         className={
@@ -1397,7 +1733,7 @@ function Quotation({ mode = "public" }) {
                                     </Field>
 
                                     <Field label="Contact Number" required filled={!!formData.contactNumber} isDark={isDark}>
-                                        <input type="text" name="contactNumber" value={formData.contactNumber} onChange={handleChange} placeholder="Enter your contact number" className={inputClass} required />
+                                        <input type="tel" name="contactNumber" value={formData.contactNumber} onChange={handleChange} placeholder="Enter your contact number" className={inputClass} required />
                                     </Field>
 
                                     <Field label="Email Address" required filled={!!formData.email} isDark={isDark}>
@@ -1411,8 +1747,7 @@ function Quotation({ mode = "public" }) {
                                                 <option value="Wedding">Wedding</option>
                                                 <option value="Debut">Debut</option>
                                                 <option value="Birthday">Birthday</option>
-                                                <option value="Anniversary">Anniversary</option>
-                                                <option value="Baptismal">Baptismal</option>
+                                                <option value="Christening">Christening</option>
                                             </select>
                                             <ChevronDown size={18} className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 ${isDark ? "text-white/60" : "text-slate-500"}`} />
                                         </div>
@@ -1549,19 +1884,89 @@ function Quotation({ mode = "public" }) {
                                         </Field>
                                     ) : null}
 
-                                    <Field label="Classic Menu" filled={!!formData.classicMenu} isDark={isDark}>
-                                        <div className="relative">
-                                            <select name="classicMenu" value={formData.classicMenu} onChange={handleChange} className={`${inputClass} appearance-none pr-12`}>
-                                                <option value="">Select classic menu</option>
-                                                {liveClassicMenus.map((menu) => (
-                                                    <option key={menu} value={menu}>
-                                                        {menu}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                            <ChevronDown size={18} className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 ${isDark ? "text-white/60" : "text-slate-500"}`} />
-                                        </div>
-                                    </Field>
+                                    <div className="md:col-span-2">
+                                        <Field
+                                            label="Custom Package Inclusions"
+                                            filled={formData.customInclusions.length > 0}
+                                            caption={formData.customInclusions.length > 0 ? `${formData.customInclusions.length} custom items added` : ""}
+                                            isDark={isDark}
+                                        >
+                                            <div className="space-y-3">
+                                                <div className="relative">
+                                                    <select
+                                                        value=""
+                                                        onChange={(e) => {
+                                                            const value = e.target.value;
+                                                            if (value && !formData.customInclusions.includes(value)) {
+                                                                setFormData((prev) => ({
+                                                                    ...prev,
+                                                                    customInclusions: [...prev.customInclusions, value],
+                                                                }));
+                                                            }
+                                                        }}
+                                                        className={`${inputClass} appearance-none pr-12`}
+                                                    >
+                                                        <option value="">Add custom inclusion...</option>
+                                                        <option value="Additional Main Course">Additional Main Course</option>
+                                                        <option value="Extra Dessert">Extra Dessert</option>
+                                                        <option value="Additional Beverage">Additional Beverage</option>
+                                                        <option value="Extra Table Setup">Extra Table Setup</option>
+                                                        <option value="Additional Chairs">Additional Chairs</option>
+                                                        <option value="Extra Decorations">Extra Decorations</option>
+                                                        <option value="Additional Lighting">Additional Lighting</option>
+                                                        <option value="Sound System Upgrade">Sound System Upgrade</option>
+                                                        <option value="Photographer">Photographer</option>
+                                                        <option value="Videographer">Videographer</option>
+                                                        <option value="Live Band">Live Band</option>
+                                                        <option value="DJ Services">DJ Services</option>
+                                                        <option value="Flower Arrangements">Flower Arrangements</option>
+                                                        <option value="Cake Tier Upgrade">Cake Tier Upgrade</option>
+                                                        <option value="Custom Backdrop">Custom Backdrop</option>
+                                                    </select>
+                                                    <ChevronDown size={18} className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 ${isDark ? "text-white/60" : "text-slate-500"}`} />
+                                                </div>
+
+                                                {formData.customInclusions.length > 0 && (
+                                                    <div className={`rounded-2xl border p-4 ${isDark ? "border-white/10 bg-[linear-gradient(180deg,rgba(10,33,27,0.98)_0%,rgba(13,40,32,0.98)_100%)]" : "border-[#e3ebe7] bg-white"}`}>
+                                                        <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${mutedText2}`}>
+                                                            Itemized Inclusions Breakdown
+                                                        </p>
+                                                        <div className="mt-3 space-y-2">
+                                                            {selectedPackage?.features?.map((feature, index) => (
+                                                                <div key={`pkg-${index}`} className="flex items-center justify-between text-sm">
+                                                                    <span className={isDark ? "text-white/80" : "text-slate-700"}>
+                                                                        {feature}
+                                                                    </span>
+                                                                    <span className={`text-xs font-semibold ${mutedText}`}>
+                                                                        Included
+                                                                    </span>
+                                                                </div>
+                                                            ))}
+                                                            {formData.customInclusions.map((inclusion, index) => (
+                                                                <div key={`custom-${index}`} className="flex items-center justify-between text-sm">
+                                                                    <span className={isDark ? "text-[#f5cf67]" : "text-[#0f4d3c]"}>
+                                                                        {inclusion}
+                                                                    </span>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => {
+                                                                            setFormData((prev) => ({
+                                                                                ...prev,
+                                                                                customInclusions: prev.customInclusions.filter((item) => item !== inclusion),
+                                                                            }));
+                                                                        }}
+                                                                        className="text-xs font-bold text-red-500 hover:text-red-600"
+                                                                    >
+                                                                        Remove
+                                                                    </button>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </Field>
+                                    </div>
 
                                     <div className="md:col-span-2">
                                         <Field
@@ -2279,6 +2684,18 @@ function SuccessModal({
                 </div>
 
                 <div className="p-7 sm:p-8">
+                    <div className="mb-6 rounded-2xl bg-[linear-gradient(135deg,#0f4d3c_0%,#1a6b54_100%)] p-6 text-center">
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/70">
+                            Your Quotation ID
+                        </p>
+                        <p className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+                            {submittedQuotation.quotationId}
+                        </p>
+                        <p className="mt-2 text-sm font-semibold text-white/80">
+                            Save this ID to track your quotation status
+                        </p>
+                    </div>
+
                     <div className="grid gap-5 md:grid-cols-[1.12fr_0.88fr]">
                         <div className={isDark ? "rounded-[28px] border border-[rgba(212,175,55,0.22)] bg-[linear-gradient(180deg,rgba(88,67,20,0.14)_0%,rgba(120,91,27,0.12)_100%)] p-5" : "rounded-[28px] border border-[#ead48d] bg-[linear-gradient(180deg,#fffdf7_0%,#fff6dd_100%)] p-5"}>
                             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#b99117]">
@@ -2286,7 +2703,6 @@ function SuccessModal({
                             </p>
 
                             <div className="mt-4 space-y-3 text-sm">
-                                <SummaryRow label="Quotation ID" value={submittedQuotation.quotationId} isDark={isDark} />
                                 <SummaryRow label="Client Name" value={submittedQuotation.fullName} multiLine isDark={isDark} />
                                 <SummaryRow label="Event Type" value={submittedQuotation.eventType} isDark={isDark} />
 
@@ -2317,15 +2733,24 @@ function SuccessModal({
 
                             <div className="mt-4 space-y-4">
                                 <StepItem number="1" numberClass="bg-[#0f4d3c] text-white" text="The admin will review your selected package, date, guest count, event time, and add-ons." isDark={isDark} />
-                                <StepItem number="2" numberClass="bg-[#d4af37] text-[#0f4d3c]" text="Your quotation status will appear in your client quotations page once updated." isDark={isDark} />
-                                <StepItem number="3" numberClass="border border-[#bcd7cb] bg-[#e8f3ef] text-[#0f4d3c]" text="You may proceed to your portal to monitor the request and wait for confirmation." isDark={isDark} />
+                                <StepItem
+                                    number="2"
+                                    numberClass="bg-[#d4af37] text-[#0f4d3c]"
+                                    text={
+                                        submittedQuotation.emailSent
+                                            ? `We sent ${submittedQuotation.quotationId} to ${submittedQuotation.email}. Keep that email for tracking.`
+                                            : "Use your email and quotation ID to check the latest status—no account is required."
+                                    }
+                                    isDark={isDark}
+                                />
+                                <StepItem number="3" numberClass="border border-[#bcd7cb] bg-[#e8f3ef] text-[#0f4d3c]" text="Return to the public tracking page anytime while waiting for confirmation." isDark={isDark} />
                             </div>
                         </div>
                     </div>
 
                     <div className="mt-7 grid gap-4 sm:grid-cols-2">
                         <motion.button whileTap={{ scale: 0.985 }} type="button" onClick={onViewMyQuotations} className="w-full rounded-2xl bg-[linear-gradient(135deg,#0f4d3c_0%,#126650_100%)] py-3.5 font-bold text-white shadow-[0_12px_30px_rgba(15,77,60,0.18)] transition hover:brightness-95">
-                            View My Quotations
+                            Track My Quotation
                         </motion.button>
 
                         <motion.button whileTap={{ scale: 0.985 }} type="button" onClick={onBack} className="w-full rounded-2xl bg-[linear-gradient(135deg,#e1b93e_0%,#d4af37_100%)] py-3.5 font-bold text-[#0b4a3a] shadow-sm transition hover:brightness-95">

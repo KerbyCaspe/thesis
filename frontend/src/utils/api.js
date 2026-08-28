@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL || "https://ebitscatering-production.up.railway.app";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 class ApiClient {
   constructor(baseURL = BASE_URL) {

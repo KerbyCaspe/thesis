@@ -20,7 +20,7 @@ function getApiBaseUrl() {
     const envUrl = import.meta.env.VITE_API_URL?.trim();
 
     if (!envUrl) {
-        return "https://ebitscatering-production.up.railway.app/api";
+        return "http://localhost:8080/api";
     }
 
     const cleaned = envUrl.replace(/\/+$/, "");
@@ -617,18 +617,17 @@ function ClientInquiries() {
                                 </p>
                                 <div className="mt-2 flex items-center gap-2">
                                     <div
-                                        className={`h-2.5 w-2.5 rounded-full ${
-                                            isAdminTyping
+                                        className={`h-2.5 w-2.5 rounded-full ${isAdminTyping
                                                 ? "bg-[#f5c94a] shadow-[0_0_14px_rgba(245,201,74,0.8)]"
                                                 : "bg-[#5df1a6] shadow-[0_0_14px_rgba(93,241,166,0.75)]"
-                                        }`}
+                                            }`}
                                     />
                                     <p className="text-lg font-bold text-white">
                                         {isAdminTyping
                                             ? "Admin is typing..."
                                             : availabilityMode
-                                            ? "Waiting for event date"
-                                            : "Chat Support Active"}
+                                                ? "Waiting for event date"
+                                                : "Chat Support Active"}
                                     </p>
                                 </div>
                                 <p className="mt-1 text-sm text-white/75">
@@ -705,11 +704,10 @@ function ClientInquiries() {
                 className={`overflow-hidden rounded-[34px] ${shellCard}`}
             >
                 <div
-                    className={`px-6 py-5 ${
-                        isDark
+                    className={`px-6 py-5 ${isDark
                             ? "border-b border-white/10 bg-[linear-gradient(90deg,rgba(13,38,31,0.98)_0%,rgba(23,58,45,0.96)_100%)]"
                             : "border-b border-[#edf2ef] bg-[linear-gradient(90deg,#f3fbf8_0%,#fff8ea_100%)]"
-                    }`}
+                        }`}
                 >
                     <div className="flex flex-wrap items-center justify-between gap-4">
                         <div>
@@ -722,17 +720,16 @@ function ClientInquiries() {
                         </div>
 
                         <div
-                            className={`rounded-2xl px-4 py-2 text-sm font-semibold shadow-sm ${
-                                isDark
+                            className={`rounded-2xl px-4 py-2 text-sm font-semibold shadow-sm ${isDark
                                     ? "border border-[rgba(97,76,24,0.34)] bg-[rgba(97,76,24,0.28)] text-[#f5cf67]"
                                     : "border border-[#f1d98a] bg-[#fff8e6] text-[#b99117]"
-                            }`}
+                                }`}
                         >
                             {isAdminTyping
                                 ? "Admin is typing..."
                                 : availabilityMode
-                                ? "Enter your preferred event date"
-                                : "Admin usually replies here"}
+                                    ? "Enter your preferred event date"
+                                    : "Admin usually replies here"}
                         </div>
                     </div>
                 </div>
@@ -789,21 +786,19 @@ function ClientInquiries() {
                                             className={`flex ${isClient ? "justify-end" : "justify-start"}`}
                                         >
                                             <div
-                                                className={`max-w-[90%] md:max-w-[72%] rounded-[28px] px-4 py-4 shadow-sm md:px-5 ${
-                                                    isClient
+                                                className={`max-w-[90%] md:max-w-[72%] rounded-[28px] px-4 py-4 shadow-sm md:px-5 ${isClient
                                                         ? "border border-[#e8c95e] bg-[linear-gradient(135deg,#d4af37_0%,#f0cb58_100%)] text-[#0f4d3c] shadow-[0_14px_28px_rgba(212,175,55,0.2)]"
                                                         : incomingBubble
-                                                }`}
+                                                    }`}
                                             >
                                                 <div className="mb-3 flex items-center gap-2">
                                                     <div
-                                                        className={`flex h-8 w-8 items-center justify-center rounded-xl ${
-                                                            isClient
+                                                        className={`flex h-8 w-8 items-center justify-center rounded-xl ${isClient
                                                                 ? "bg-white/30"
                                                                 : isDark
-                                                                ? "bg-[linear-gradient(135deg,rgba(21,64,50,0.95)_0%,rgba(24,77,60,0.95)_100%)] text-[#98efcc]"
-                                                                : "bg-[#edf8f3] text-[#0d5c46]"
-                                                        }`}
+                                                                    ? "bg-[linear-gradient(135deg,rgba(21,64,50,0.95)_0%,rgba(24,77,60,0.95)_100%)] text-[#98efcc]"
+                                                                    : "bg-[#edf8f3] text-[#0d5c46]"
+                                                            }`}
                                                     >
                                                         {isClient ? (
                                                             <UserCircle2 size={16} />
@@ -822,8 +817,8 @@ function ClientInquiries() {
                                                             {isClient
                                                                 ? "Client message"
                                                                 : message.isAutoAcknowledgment
-                                                                ? "Auto acknowledgment"
-                                                                : "Admin reply"}
+                                                                    ? "Auto acknowledgment"
+                                                                    : "Admin reply"}
                                                         </p>
                                                     </div>
                                                 </div>
@@ -876,11 +871,10 @@ function ClientInquiries() {
                             type="button"
                             onClick={handleCheckAvailabilityClick}
                             disabled={loading}
-                            className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-70 ${
-                                isDark
+                            className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-70 ${isDark
                                     ? "border border-[#f5cf67]/30 bg-[#f5cf67]/15 text-[#f5cf67] hover:bg-[#f5cf67]/20"
                                     : "border border-[#f1d98a] bg-[#fff8e6] text-[#b99117] hover:bg-[#fff1c7]"
-                            }`}
+                                }`}
                         >
                             <CalendarCheck size={16} />
                             Check Availability
@@ -888,11 +882,10 @@ function ClientInquiries() {
 
                         {availabilityMode && (
                             <span
-                                className={`rounded-2xl px-3 py-2 text-xs font-semibold ${
-                                    isDark
+                                className={`rounded-2xl px-3 py-2 text-xs font-semibold ${isDark
                                         ? "bg-white/10 text-white/70"
                                         : "bg-[#edf8f3] text-[#0d5c46]"
-                                }`}
+                                    }`}
                             >
                                 Waiting for date. Example: 2026-06-20
                             </span>
@@ -914,11 +907,10 @@ function ClientInquiries() {
                                     ? "Enter event date here, example: 2026-06-20"
                                     : "Type your message here..."
                             }
-                            className={`flex-1 rounded-[22px] px-4 py-3.5 text-sm outline-none transition ${
-                                isDark
+                            className={`flex-1 rounded-[22px] px-4 py-3.5 text-sm outline-none transition ${isDark
                                     ? "border border-white/10 bg-[rgba(12,38,30,0.96)] text-white placeholder:text-white/35 focus:border-[#d4af37] focus:ring-4 focus:ring-[rgba(212,175,55,0.18)]"
                                     : "border border-[#d7e1dc] bg-white focus:border-[#d4af37] focus:ring-4 focus:ring-[#f6e8b9]"
-                            }`}
+                                }`}
                         />
 
                         <motion.button

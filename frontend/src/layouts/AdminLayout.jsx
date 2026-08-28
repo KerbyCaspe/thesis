@@ -53,7 +53,7 @@ function AdminLayout() {
     };
 
     if (!isAdmin) {
-        return <Navigate to="/login" replace />;
+        return <Navigate to="/admin-login" replace />;
     }
 
     return (

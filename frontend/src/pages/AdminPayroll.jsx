@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
     getAdminEmployees,
+    getEmployeesWhoCateredEvents,
     getAdminPayrollRecords,
     saveAdminPayrollRecords,
     formatCurrency,
@@ -36,7 +37,7 @@ function AdminPayroll() {
 
     const [deleteTarget, setDeleteTarget] = useState(null);
 
-    const employees = useMemo(() => getAdminEmployees(), [refreshKey]);
+    const employees = useMemo(() => getEmployeesWhoCateredEvents(), [refreshKey]);
     const payrollRecords = useMemo(() => getAdminPayrollRecords(), [refreshKey]);
 
     const normalizePayoutStatus = (status) => {
@@ -178,25 +179,25 @@ function AdminPayroll() {
                 <div class="section">
                     <h2 class="section-title">Payroll Records</h2>
                     ${buildPrintableTable(
-                        [
-                            "Employee",
-                            "Role",
-                            "Work Units",
-                            "Rate",
-                            "Total Salary",
-                            "Status",
-                            "Date",
-                        ],
-                        payrollRecords.map((item) => [
-                            item.employeeName,
-                            item.role || "—",
-                            item.workUnits,
-                            formatCurrency(item.ratePerUnit),
-                            formatCurrency(item.totalSalary),
-                            normalizePayoutStatus(item.payoutStatus),
-                            formatDate(item.createdAt),
-                        ])
-                    )}
+                [
+                    "Employee",
+                    "Role",
+                    "Work Units",
+                    "Rate",
+                    "Total Salary",
+                    "Status",
+                    "Date",
+                ],
+                payrollRecords.map((item) => [
+                    item.employeeName,
+                    item.role || "—",
+                    item.workUnits,
+                    formatCurrency(item.ratePerUnit),
+                    formatCurrency(item.totalSalary),
+                    normalizePayoutStatus(item.payoutStatus),
+                    formatDate(item.createdAt),
+                ])
+            )}
                 </div>
             `,
         });

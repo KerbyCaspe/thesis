@@ -65,8 +65,8 @@ function getApiBaseUrl() {
     const envUrl = import.meta.env.VITE_API_URL?.trim();
 
     if (!envUrl) {
-        console.warn("VITE_API_URL is missing. Using Render fallback.");
-        return "https://ebitscatering-production.up.railway.app/api";
+        console.warn("VITE_API_URL is missing. Using localhost fallback.");
+        return "http://localhost:8080/api";
     }
 
     const cleaned = envUrl.replace(/\/+$/, "");
@@ -156,6 +156,8 @@ function normalizeQuotation(item) {
     if (!item || typeof item !== "object") return null;
 
     let parsedAddOns = [];
+    let parsedPayments = [];
+    let parsedPackageInclusions = [];
 
     try {
         parsedAddOns = Array.isArray(item.add_ons)
@@ -165,12 +167,30 @@ function normalizeQuotation(item) {
         parsedAddOns = [];
     }
 
+    try {
+        parsedPayments = Array.isArray(item.payments)
+            ? item.payments
+            : JSON.parse(item.payments || "[]");
+    } catch {
+        parsedPayments = [];
+    }
+
+    try {
+        parsedPackageInclusions = Array.isArray(item.package_inclusions)
+            ? item.package_inclusions
+            : JSON.parse(item.package_inclusions || "[]");
+    } catch {
+        parsedPackageInclusions = [];
+    }
+
     const guests = Number(item.guests || 0);
     const packageName = item.package_type || "";
     const savedEstimatedTotal = Number(item.estimated_total || 0);
 
     const packagePrice = Number(item.package_price || item.packagePrice || 0);
     const addOnsTotal = Number(item.add_ons_total || item.addOnsTotal || 0);
+    const excessCost = Number(item.excess_cost || 0);
+    const includedPax = Number(item.included_pax || 0);
 
     const pricingType = String(item.pricing_type || item.pricingType || "").toLowerCase();
     const packageText = String(packageName || "").toLowerCase();
@@ -200,6 +220,9 @@ function normalizeQuotation(item) {
         }
     }
 
+    const totalPaid = parsedPayments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0);
+    const remainingBalance = correctedEstimatedTotal - totalPaid;
+
     return {
         id: item.id,
         quotationId: item.quotation_id || "",
@@ -218,11 +241,19 @@ function normalizeQuotation(item) {
         packageName,
         classicMenu: item.classic_menu || "",
         addOns: parsedAddOns,
+        packageInclusions: parsedPackageInclusions,
         themePreference: item.theme_preference || "",
         specialRequests: item.special_requests || "",
         packagePrice,
         addOnsTotal,
+        excessCost,
+        includedPax,
+        pricingType,
+        ratePerPax,
         estimatedTotal: correctedEstimatedTotal,
+        payments: parsedPayments,
+        totalPaid,
+        remainingBalance,
         status: item.status || "Pending",
         createdAt: item.created_at || "",
         submittedAt: item.created_at || "",
@@ -867,6 +898,98 @@ export default function ClientQuotations() {
                                                     ))}
                                                 </div>
                                             </div>
+
+                                            <div className={`rounded-[28px] px-5 py-5 ${softBlock}`}>
+                                                <p className={`text-xs font-extrabold uppercase tracking-wide ${softText}`}>
+                                                    Quotation Breakdown
+                                                </p>
+
+                                                <div className="mt-4 space-y-3 text-sm">
+                                                    <div className="flex items-start justify-between gap-4">
+                                                        <span className={`font-bold ${softText}`}>Package</span>
+                                                        <span className={`max-w-[180px] text-right font-extrabold ${strongText}`}>
+                                                            {quote.packageName || "Not selected"}
+                                                        </span>
+                                                    </div>
+
+                                                    <div className="flex items-start justify-between gap-4">
+                                                        <span className={`font-bold ${softText}`}>Pax Covered</span>
+                                                        <span className={`max-w-[180px] text-right font-extrabold ${strongText}`}>
+                                                            {quote.includedPax ? `${quote.includedPax} included` : `${quote.guests} pax`}
+                                                        </span>
+                                                    </div>
+
+                                                    <div className="flex items-start justify-between gap-4">
+                                                        <span className={`font-bold ${softText}`}>Package Price</span>
+                                                        <span className={`max-w-[180px] text-right font-extrabold ${strongText}`}>
+                                                            {formatCurrency(quote.packagePrice)}
+                                                        </span>
+                                                    </div>
+
+                                                    {quote.excessCost > 0 && (
+                                                        <div className="flex items-start justify-between gap-4">
+                                                            <span className={`font-bold ${softText}`}>Excess Guest Charges</span>
+                                                            <span className={`max-w-[180px] text-right font-extrabold ${strongText}`}>
+                                                                {formatCurrency(quote.excessCost)}
+                                                            </span>
+                                                        </div>
+                                                    )}
+
+                                                    {quote.addOns && quote.addOns.length > 0 && (
+                                                        <div className="flex items-start justify-between gap-4">
+                                                            <span className={`font-bold ${softText}`}>Add-ons</span>
+                                                            <span className={`max-w-[180px] text-right font-extrabold ${strongText}`}>
+                                                                {formatCurrency(quote.addOnsTotal)}
+                                                            </span>
+                                                        </div>
+                                                    )}
+
+                                                    <div className="my-3 border-t border-dashed border-slate-300"></div>
+
+                                                    <div className="flex items-start justify-between gap-4">
+                                                        <span className={`font-bold ${softText}`}>Total Payment</span>
+                                                        <span className={`max-w-[180px] text-right font-extrabold text-[#047857]`}>
+                                                            {formatCurrency(quote.estimatedTotal)}
+                                                        </span>
+                                                    </div>
+
+                                                    <div className="flex items-start justify-between gap-4">
+                                                        <span className={`font-bold ${softText}`}>Amount Paid</span>
+                                                        <span className={`max-w-[180px] text-right font-extrabold text-emerald-600`}>
+                                                            {formatCurrency(quote.totalPaid)}
+                                                        </span>
+                                                    </div>
+
+                                                    <div className="flex items-start justify-between gap-4">
+                                                        <span className={`font-bold ${softText}`}>Remaining Balance</span>
+                                                        <span className={`max-w-[180px] text-right font-extrabold ${quote.remainingBalance > 0 ? "text-amber-600" : "text-emerald-600"}`}>
+                                                            {formatCurrency(quote.remainingBalance)}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {quote.packageInclusions && quote.packageInclusions.length > 0 && (
+                                                <div className={`rounded-[28px] px-5 py-5 ${softBlock}`}>
+                                                    <p className={`text-xs font-extrabold uppercase tracking-wide ${softText}`}>
+                                                        Package Inclusions
+                                                    </p>
+
+                                                    <div className="mt-4 space-y-2 text-sm">
+                                                        {quote.packageInclusions.slice(0, 5).map((inclusion, idx) => (
+                                                            <div key={idx} className={`flex items-start gap-2 ${bodyColor}`}>
+                                                                <span className="text-emerald-500">•</span>
+                                                                <span className="font-semibold">{inclusion}</span>
+                                                            </div>
+                                                        ))}
+                                                        {quote.packageInclusions.length > 5 && (
+                                                            <p className={`text-xs ${softText}`}>
+                                                                +{quote.packageInclusions.length - 5} more inclusions
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </motion.div>

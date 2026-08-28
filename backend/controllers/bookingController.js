@@ -1,5 +1,7 @@
 const db = require("../config/db");
 const { sendBookingApprovedEmail } = require("../utils/emailSender");
+const { recordAuditLog } = require("../utils/auditLogger");
+const { generateUniqueCode } = require("../utils/bookingLifecycle");
 
 function normalizeValue(value) {
     return String(value || "").trim().toLowerCase();
@@ -13,13 +15,50 @@ function getUserEmail(req) {
     return normalizeValue(req.user?.email);
 }
 
+const MAX_BOOKINGS_PER_DAY = 5;
+
+async function assertBookingSlotAvailable({ date, startTime, endTime, excludeId = null }) {
+    let sql = `
+        SELECT id, event_time, event_end_time
+        FROM bookings
+        WHERE DATE(event_date) = DATE(?)
+          AND LOWER(COALESCE(booking_status, '')) NOT IN
+              ('cancelled', 'canceled', 'rejected')
+    `;
+    const values = [date];
+
+    if (excludeId) {
+        sql += ` AND id <> ?`;
+        values.push(excludeId);
+    }
+
+    const [rows] = await db.promise().query(sql, values);
+
+    if (rows.length >= MAX_BOOKINGS_PER_DAY) {
+        const error = new Error("This event date is fully booked.");
+        error.statusCode = 409;
+        throw error;
+    }
+
+    const overlaps = rows.some((booking) => {
+        if (!startTime || !booking.event_time) return false;
+        if (startTime === booking.event_time) return true;
+        if (!endTime || !booking.event_end_time) return false;
+        return startTime < booking.event_end_time && endTime > booking.event_time;
+    });
+
+    if (overlaps) {
+        const error = new Error("Another active booking overlaps this event time.");
+        error.statusCode = 409;
+        throw error;
+    }
+}
+
 function createBookingApprovedNotification(booking) {
     return new Promise((resolve, reject) => {
-        const message = `Your booking for ${
-            booking.event_type || "your event"
-        } on ${
-            booking.event_date || "your selected date"
-        } has been approved.`;
+        const message = `Your booking for ${booking.event_type || "your event"
+            } on ${booking.event_date || "your selected date"
+            } has been approved.`;
 
         const query = `
             INSERT INTO notifications
@@ -56,6 +95,7 @@ exports.checkAvailability = (req, res) => {
         SELECT COUNT(*) AS bookingCount
         FROM bookings
         WHERE DATE(event_date) = DATE(?)
+          AND booking_status NOT IN ('cancelled', 'canceled', 'rejected')
     `;
 
     db.query(query, [date], (err, results) => {
@@ -69,14 +109,16 @@ exports.checkAvailability = (req, res) => {
         }
 
         const bookingCount = Number(results?.[0]?.bookingCount || 0);
-        const available = bookingCount === 0;
+        const available = bookingCount < MAX_BOOKINGS_PER_DAY;
 
         return res.status(200).json({
             available,
             date,
             bookingsCount: bookingCount,
+            maxBookings: MAX_BOOKINGS_PER_DAY,
+            remainingSlots: MAX_BOOKINGS_PER_DAY - bookingCount,
             message: available
-                ? "This date is available for booking."
+                ? `This date is available (${MAX_BOOKINGS_PER_DAY - bookingCount} slots remaining).`
                 : "This date is already fully booked.",
         });
     });
@@ -145,7 +187,7 @@ exports.getBookingById = (req, res) => {
     });
 };
 
-exports.createBooking = (req, res) => {
+exports.createBooking = async (req, res) => {
     const admin = isAdminUser(req);
     const userEmail = getUserEmail(req);
 
@@ -157,6 +199,7 @@ exports.createBooking = (req, res) => {
         package_name,
         event_date,
         event_time,
+        event_end_time,
         venue,
         guests,
         total_price,
@@ -179,9 +222,30 @@ exports.createBooking = (req, res) => {
         });
     }
 
-    const query = `
+    try {
+        await assertBookingSlotAvailable({
+            date: event_date,
+            startTime: event_time || null,
+            endTime: event_end_time || null,
+        });
+    } catch (error) {
+        return res.status(error.statusCode || 500).json({ message: error.message });
+    }
+
+    let connection;
+
+    try {
+        connection = await db.promise().getConnection();
+        const bookingCode = await generateUniqueCode(connection, {
+            table: "bookings",
+            column: "booking_code",
+            prefix: "BK",
+            digits: 10,
+        });
+        const query = `
         INSERT INTO bookings
         (
+            booking_code,
             client_name,
             client_email,
             contact_number,
@@ -189,17 +253,33 @@ exports.createBooking = (req, res) => {
             package_name,
             event_date,
             event_time,
+            event_end_time,
             venue,
             guests,
             total_price,
             payment_status,
             booking_status,
-            notes
+            notes,
+            approved_at,
+            completed_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
-    const values = [
+        const normalizedBookingStatus = normalizeValue(booking_status || "pending");
+        if (
+            normalizedBookingStatus === "completed" &&
+            normalizeValue(payment_status) !== "paid"
+        ) {
+            return res.status(409).json({
+                message: "A booking must be fully paid before it can be completed.",
+            });
+        }
+        const approvedAt = ["approved", "confirmed", "paid", "upcoming", "ongoing", "completed"].includes(normalizedBookingStatus)
+            ? new Date()
+            : null;
+        const values = [
+        bookingCode,
         client_name,
         normalizedClientEmail,
         contact_number || null,
@@ -207,28 +287,47 @@ exports.createBooking = (req, res) => {
         package_name || null,
         event_date,
         event_time || null,
+        event_end_time || null,
         venue,
         Number(guests || 0),
         Number(total_price || 0),
         payment_status || "pending",
         booking_status || "pending",
         notes || null,
+        approvedAt,
+        normalizedBookingStatus === "completed" ? new Date() : null,
     ];
 
-    db.query(query, values, (err, result) => {
-        if (err) {
-            console.error("Create booking error:", err);
-            return res.status(500).json({
-                message: "Failed to create booking",
-                error: err.message,
-            });
-        }
+        const [result] = await connection.query(query, values);
+
+        await recordAuditLog({
+            connection,
+            req,
+            action: "booking.created",
+            entityType: "booking",
+            entityId: result.insertId,
+            after: {
+                clientEmail: normalizedClientEmail,
+                eventDate: event_date,
+                eventTime: event_time || null,
+                status: booking_status || "pending",
+            },
+        });
 
         return res.status(201).json({
             message: "Booking created successfully",
             id: result.insertId,
+            bookingCode,
         });
-    });
+    } catch (error) {
+        console.error("Create booking error:", error);
+        return res.status(500).json({
+            message: "Failed to create booking",
+            error: error.message,
+        });
+    } finally {
+        connection?.release();
+    }
 };
 
 exports.updateBooking = (req, res) => {
@@ -244,6 +343,7 @@ exports.updateBooking = (req, res) => {
         package_name,
         event_date,
         event_time,
+        event_end_time,
         venue,
         guests,
         total_price,
@@ -260,7 +360,7 @@ exports.updateBooking = (req, res) => {
         getValues.push(userEmail);
     }
 
-    db.query(getQuery, getValues, (getErr, oldRows) => {
+    db.query(getQuery, getValues, async (getErr, oldRows) => {
         if (getErr) {
             console.error("Get old booking error:", getErr);
             return res.status(500).json({
@@ -284,13 +384,21 @@ exports.updateBooking = (req, res) => {
         const nextPackageName = package_name ?? oldBooking.package_name;
         const nextEventDate = event_date ?? oldBooking.event_date;
         const nextEventTime = event_time ?? oldBooking.event_time;
+        const nextEventEndTime = event_end_time ?? oldBooking.event_end_time;
         const nextVenue = venue ?? oldBooking.venue;
         const nextGuests = guests ?? oldBooking.guests;
-        const nextTotalPrice = total_price ?? oldBooking.total_price;
-        const nextPaymentStatus =
-            payment_status ?? oldBooking.payment_status ?? "pending";
-        const nextBookingStatus =
-            booking_status ?? oldBooking.booking_status ?? "pending";
+        const nextTotalPrice = admin
+            ? total_price ?? oldBooking.total_price
+            : oldBooking.total_price;
+        const nextPaymentStatus = admin
+            ? payment_status ?? oldBooking.payment_status ?? "pending"
+            : oldBooking.payment_status;
+        const requestedClientStatus = normalizeValue(booking_status);
+        const nextBookingStatus = admin
+            ? booking_status ?? oldBooking.booking_status ?? "pending"
+            : ["cancelled", "canceled"].includes(requestedClientStatus)
+                ? "Cancelled"
+                : oldBooking.booking_status;
         const nextNotes = notes ?? oldBooking.notes;
 
         if (!admin && nextClientEmail !== userEmail) {
@@ -302,6 +410,27 @@ exports.updateBooking = (req, res) => {
         const oldStatus = normalizeValue(oldBooking.booking_status);
         const newStatus = normalizeValue(nextBookingStatus);
 
+        if (newStatus === "completed" && normalizeValue(nextPaymentStatus) !== "paid") {
+            return res.status(409).json({
+                message: "A booking must be fully paid before it can be completed.",
+            });
+        }
+
+        if (!["cancelled", "canceled", "rejected"].includes(newStatus)) {
+            try {
+                await assertBookingSlotAvailable({
+                    date: nextEventDate,
+                    startTime: nextEventTime || null,
+                    endTime: nextEventEndTime || null,
+                    excludeId: id,
+                });
+            } catch (error) {
+                return res
+                    .status(error.statusCode || 500)
+                    .json({ message: error.message });
+            }
+        }
+
         let query = `
             UPDATE bookings
             SET
@@ -312,12 +441,22 @@ exports.updateBooking = (req, res) => {
                 package_name = ?,
                 event_date = ?,
                 event_time = ?,
+                event_end_time = ?,
                 venue = ?,
                 guests = ?,
                 total_price = ?,
                 payment_status = ?,
                 booking_status = ?,
-                notes = ?
+                notes = ?,
+                approved_at = CASE
+                    WHEN LOWER(?) IN ('approved','confirmed','paid','upcoming','ongoing','completed')
+                    THEN COALESCE(approved_at, NOW()) ELSE approved_at END,
+                payment_completed_at = CASE
+                    WHEN LOWER(?) = 'paid' THEN COALESCE(payment_completed_at, NOW())
+                    ELSE NULL END,
+                completed_at = CASE
+                    WHEN LOWER(?) = 'completed' THEN COALESCE(completed_at, NOW())
+                    ELSE completed_at END
             WHERE id = ?
         `;
 
@@ -329,12 +468,16 @@ exports.updateBooking = (req, res) => {
             nextPackageName || null,
             nextEventDate,
             nextEventTime || null,
+            nextEventEndTime || null,
             nextVenue,
             Number(nextGuests || 0),
             Number(nextTotalPrice || 0),
             nextPaymentStatus || "pending",
             nextBookingStatus || "pending",
             nextNotes || null,
+            nextBookingStatus || "pending",
+            nextPaymentStatus || "pending",
+            nextBookingStatus || "pending",
             id,
         ];
 
@@ -355,6 +498,27 @@ exports.updateBooking = (req, res) => {
             if (!result || result.affectedRows === 0) {
                 return res.status(404).json({ message: "Booking not found" });
             }
+
+            await recordAuditLog({
+                req,
+                action: "booking.updated",
+                entityType: "booking",
+                entityId: id,
+                before: {
+                    eventDate: oldBooking.event_date,
+                    eventTime: oldBooking.event_time,
+                    status: oldBooking.booking_status,
+                    paymentStatus: oldBooking.payment_status,
+                    totalPrice: oldBooking.total_price,
+                },
+                after: {
+                    eventDate: nextEventDate,
+                    eventTime: nextEventTime,
+                    status: nextBookingStatus,
+                    paymentStatus: nextPaymentStatus,
+                    totalPrice: nextTotalPrice,
+                },
+            });
 
             const shouldNotify =
                 admin && oldStatus !== "approved" && newStatus === "approved";

@@ -20,7 +20,7 @@ function getApiBaseUrl() {
     const envUrl = import.meta.env.VITE_API_URL?.trim();
 
     if (!envUrl) {
-        return "https://ebitscatering-production.up.railway.app/api";
+        return "http://localhost:8080/api";
     }
 
     const cleaned = envUrl.replace(/\/+$/, "");
@@ -558,16 +558,21 @@ function AdminPackages() {
         setFetchError("");
 
         try {
+            const token = getToken();
             const res = await fetch(`${API_BASE}/packages`, {
                 method: "GET",
                 credentials: "include",
+                headers: {
+                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                },
             });
 
+            const data = await res.json().catch(() => ({}));
+
             if (!res.ok) {
-                throw new Error("Failed to load packages.");
+                throw new Error(data.message || "Failed to load packages.");
             }
 
-            const data = await res.json();
             const list = Array.isArray(data) ? data : data?.packages || data?.data || [];
             setPackages(list);
         } catch (err) {

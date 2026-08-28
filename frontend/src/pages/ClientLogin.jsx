@@ -86,7 +86,7 @@ function ClientLogin() {
             const user = result.user;
 
             // Call backend to authenticate/register the Google user
-            const response = await fetch(`${import.meta.env.VITE_API_URL || "https://ebitscatering-production.up.railway.app/api"}/auth/google`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8080/api"}/auth/google`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

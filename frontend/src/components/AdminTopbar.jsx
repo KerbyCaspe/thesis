@@ -125,10 +125,13 @@ function AdminTopbar({ currentPath = "", theme = "light", onToggleTheme }) {
         localStorage.removeItem("adminAuth");
         localStorage.removeItem("adminUser");
         localStorage.removeItem("token");
+        localStorage.removeItem("adminToken");
+        localStorage.removeItem("authToken");
+        localStorage.removeItem("isAdminLoggedIn");
         localStorage.removeItem("user");
         setShowLogoutModal(false);
         setProfileOpen(false);
-        navigate("/login");
+        navigate("/admin-login");
     };
 
     useEffect(() => {

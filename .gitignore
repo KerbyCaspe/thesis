@@ -12,6 +12,7 @@ build/
 frontend/dist/
 frontend/build/
 backend/dist/
+backend/backups/
 
 *.log
 npm-debug.log*

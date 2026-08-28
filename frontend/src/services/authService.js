@@ -2,8 +2,8 @@ function getApiBaseUrl() {
   const envUrl = import.meta.env.VITE_API_URL?.trim();
 
   if (!envUrl) {
-    console.warn("VITE_API_URL is missing. Using Render fallback.");
-    return "https://ebitscatering-production.up.railway.app/api";
+    console.warn("VITE_API_URL is missing. Using localhost fallback.");
+    return "http://localhost:8080/api";
   }
 
   const cleaned = envUrl.replace(/\/+$/, "");
@@ -98,12 +98,11 @@ export const authService = {
 
     clearStoredAuth();
 
-    if (data?.user?.role === "admin") {
-      saveAdminAuth(data);
-      return data;
+    if (data?.user?.role !== "admin") {
+      throw new Error("This login is for administrators only.");
     }
 
-    saveClientAuth(data);
+    saveAdminAuth(data);
     return data;
   },
 

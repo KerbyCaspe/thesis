@@ -257,14 +257,14 @@ function PopupModal({ popup, closePopup, isDark }) {
                         transition={{ type: "spring", stiffness: 260, damping: 22 }}
                         onClick={(e) => e.stopPropagation()}
                         className={`w-full max-w-md overflow-hidden rounded-[30px] border shadow-[0_30px_80px_rgba(0,0,0,0.28)] ${isDark
-                                ? "border-white/10 bg-[linear-gradient(180deg,rgba(10,33,27,0.99)_0%,rgba(13,40,32,0.99)_100%)]"
-                                : "border-white/70 bg-white"
+                            ? "border-white/10 bg-[linear-gradient(180deg,rgba(10,33,27,0.99)_0%,rgba(13,40,32,0.99)_100%)]"
+                            : "border-white/70 bg-white"
                             }`}
                     >
                         <div
                             className={`px-6 py-5 text-white ${popup.type === "success"
-                                    ? "bg-gradient-to-r from-[#0f4d3c] via-[#11614c] to-[#22b67f]"
-                                    : "bg-gradient-to-r from-[#b91c1c] via-[#dc2626] to-[#ef4444]"
+                                ? "bg-gradient-to-r from-[#0f4d3c] via-[#11614c] to-[#22b67f]"
+                                : "bg-gradient-to-r from-[#b91c1c] via-[#dc2626] to-[#ef4444]"
                                 }`}
                         >
                             <div className="flex items-center gap-4">
@@ -308,8 +308,8 @@ function PopupModal({ popup, closePopup, isDark }) {
                                 whileTap={{ scale: 0.985 }}
                                 onClick={closePopup}
                                 className={`mt-6 w-full rounded-2xl px-5 py-3.5 font-bold text-white transition ${popup.type === "success"
-                                        ? "bg-[#0f4d3c] hover:bg-[#0c3f31]"
-                                        : "bg-red-500 hover:bg-red-600"
+                                    ? "bg-[#0f4d3c] hover:bg-[#0c3f31]"
+                                    : "bg-red-500 hover:bg-red-600"
                                     }`}
                             >
                                 Okay
@@ -346,21 +346,21 @@ function ConfirmModal({ confirmState, closeConfirm, onConfirm, loading, isDark }
                         transition={{ type: "spring", stiffness: 260, damping: 24 }}
                         onClick={(e) => e.stopPropagation()}
                         className={`w-full max-w-lg overflow-hidden rounded-[30px] border shadow-[0_30px_80px_rgba(0,0,0,0.3)] ${isDark
-                                ? "border-white/10 bg-[linear-gradient(180deg,rgba(10,33,27,0.99)_0%,rgba(13,40,32,0.99)_100%)]"
-                                : "border-white/70 bg-white"
+                            ? "border-white/10 bg-[linear-gradient(180deg,rgba(10,33,27,0.99)_0%,rgba(13,40,32,0.99)_100%)]"
+                            : "border-white/70 bg-white"
                             }`}
                     >
                         <div
                             className={`border-b px-6 py-6 ${isDark
-                                    ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
-                                    : "border-[#eef2ef] bg-[linear-gradient(180deg,#ffffff_0%,#f8fbfa_100%)]"
+                                ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
+                                : "border-[#eef2ef] bg-[linear-gradient(180deg,#ffffff_0%,#f8fbfa_100%)]"
                                 }`}
                         >
                             <div className="flex items-start gap-4">
                                 <div
                                     className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${isApprove
-                                            ? "bg-emerald-100 text-emerald-700"
-                                            : "bg-red-100 text-red-600"
+                                        ? "bg-emerald-100 text-emerald-700"
+                                        : "bg-red-100 text-red-600"
                                         }`}
                                 >
                                     {isApprove ? (
@@ -396,8 +396,8 @@ function ConfirmModal({ confirmState, closeConfirm, onConfirm, loading, isDark }
                         {confirmState.quotation && (
                             <div
                                 className={`grid gap-3 border-b px-6 py-5 sm:grid-cols-2 ${isDark
-                                        ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
-                                        : "border-[#eef2ef] bg-[#fbfdfc]"
+                                    ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
+                                    : "border-[#eef2ef] bg-[#fbfdfc]"
                                     }`}
                             >
                                 <ConfirmMeta
@@ -428,8 +428,8 @@ function ConfirmModal({ confirmState, closeConfirm, onConfirm, loading, isDark }
                                 onClick={closeConfirm}
                                 disabled={loading}
                                 className={`flex-1 rounded-2xl px-5 py-3.5 font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark
-                                        ? "border border-white/10 bg-white/5 text-[#dce9e4] hover:bg-white/8"
-                                        : "border border-[#dce7e2] bg-white text-[#0f4d3c] hover:bg-[#f7fbf9]"
+                                    ? "border border-white/10 bg-white/5 text-[#dce9e4] hover:bg-white/8"
+                                    : "border border-[#dce7e2] bg-white text-[#0f4d3c] hover:bg-[#f7fbf9]"
                                     }`}
                             >
                                 Cancel
@@ -439,8 +439,8 @@ function ConfirmModal({ confirmState, closeConfirm, onConfirm, loading, isDark }
                                 onClick={onConfirm}
                                 disabled={loading}
                                 className={`flex-1 rounded-2xl px-5 py-3.5 font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-70 ${isApprove
-                                        ? "bg-[#0f4d3c] hover:bg-[#0c3f31]"
-                                        : "bg-red-500 hover:bg-red-600"
+                                    ? "bg-[#0f4d3c] hover:bg-[#0c3f31]"
+                                    : "bg-red-500 hover:bg-red-600"
                                     }`}
                             >
                                 {loading
@@ -790,8 +790,8 @@ function AdminQuotations() {
 
                     <div
                         className={`border-t px-4 py-4 md:px-6 ${isDark
-                                ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
-                                : "border-[#e8efeb] bg-[#fbfdfc]"
+                            ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
+                            : "border-[#e8efeb] bg-[#fbfdfc]"
                             }`}
                     >
                         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
@@ -807,8 +807,8 @@ function AdminQuotations() {
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                     placeholder="Search by quotation no., client, event, package..."
                                     className={`w-full rounded-2xl border py-3 pl-11 pr-4 text-sm outline-none transition ${isDark
-                                            ? "border-white/10 bg-[rgba(255,255,255,0.03)] text-white placeholder:text-white/35 focus:border-[#18a06c] focus:ring-4 focus:ring-[#18a06c]/15"
-                                            : "border-[#dce7e2] bg-white text-[#0f4d3c] placeholder:text-slate-400 focus:border-[#18a06c] focus:ring-4 focus:ring-[#18a06c]/10"
+                                        ? "border-white/10 bg-[rgba(255,255,255,0.03)] text-white placeholder:text-white/35 focus:border-[#18a06c] focus:ring-4 focus:ring-[#18a06c]/15"
+                                        : "border-[#dce7e2] bg-white text-[#0f4d3c] placeholder:text-slate-400 focus:border-[#18a06c] focus:ring-4 focus:ring-[#18a06c]/10"
                                         }`}
                                 />
                             </div>
@@ -816,8 +816,8 @@ function AdminQuotations() {
                             <div className="flex flex-wrap items-center gap-2">
                                 <div
                                     className={`mr-1 inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] ${isDark
-                                            ? "border border-white/10 bg-white/5 text-[#dce9e4]"
-                                            : "bg-[#eef7f3] text-[#0f4d3c]"
+                                        ? "border border-white/10 bg-white/5 text-[#dce9e4]"
+                                        : "bg-[#eef7f3] text-[#0f4d3c]"
                                         }`}
                                 >
                                     <Filter size={14} />
@@ -840,10 +840,10 @@ function AdminQuotations() {
                                             key={filter}
                                             onClick={() => setActiveFilter(filter)}
                                             className={`rounded-2xl px-4 py-2.5 text-sm font-bold transition ${isActive
-                                                    ? "bg-[#0f4d3c] text-white shadow-[0_10px_25px_rgba(15,77,60,0.18)]"
-                                                    : isDark
-                                                        ? "border border-white/10 bg-white/5 text-[#dce9e4] hover:bg-white/8"
-                                                        : "border border-[#dce7e2] bg-white text-[#0f4d3c] hover:bg-[#f6fbf9]"
+                                                ? "bg-[#0f4d3c] text-white shadow-[0_10px_25px_rgba(15,77,60,0.18)]"
+                                                : isDark
+                                                    ? "border border-white/10 bg-white/5 text-[#dce9e4] hover:bg-white/8"
+                                                    : "border border-[#dce7e2] bg-white text-[#0f4d3c] hover:bg-[#f6fbf9]"
                                                 }`}
                                         >
                                             {filter} ({count})
@@ -1008,8 +1008,8 @@ function AdminQuotations() {
 
                                                 <div
                                                     className={`rounded-[22px] px-5 py-4 xl:min-w-[240px] xl:text-right ${isDark
-                                                            ? "border border-[#d4af37]/18 bg-[linear-gradient(180deg,rgba(88,67,20,0.24)_0%,rgba(61,47,14,0.18)_100%)]"
-                                                            : "border border-[#f0e2a8] bg-[linear-gradient(180deg,#fffdf5_0%,#fff7da_100%)]"
+                                                        ? "border border-[#d4af37]/18 bg-[linear-gradient(180deg,rgba(88,67,20,0.24)_0%,rgba(61,47,14,0.18)_100%)]"
+                                                        : "border border-[#f0e2a8] bg-[linear-gradient(180deg,#fffdf5_0%,#fff7da_100%)]"
                                                         }`}
                                                 >
                                                     <p
@@ -1035,8 +1035,8 @@ function AdminQuotations() {
 
                                             <div
                                                 className={`mt-4 rounded-[24px] border p-3 ${isDark
-                                                        ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
-                                                        : "border-[#edf2ef] bg-[#fbfdfc]"
+                                                    ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
+                                                    : "border-[#edf2ef] bg-[#fbfdfc]"
                                                     }`}
                                             >
                                                 <div className="flex flex-col gap-3 lg:flex-row">
@@ -1047,8 +1047,8 @@ function AdminQuotations() {
                                                                 onClick={() => openConfirm("approve", quote)}
                                                                 disabled={isActing}
                                                                 className={`flex-1 inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 font-bold text-white transition ${isActing
-                                                                        ? "cursor-not-allowed bg-[#0f4d3c]/70"
-                                                                        : "bg-[#0f4d3c] hover:bg-[#0c3f31]"
+                                                                    ? "cursor-not-allowed bg-[#0f4d3c]/70"
+                                                                    : "bg-[#0f4d3c] hover:bg-[#0c3f31]"
                                                                     }`}
                                                             >
                                                                 <CheckCircle2 size={18} />
@@ -1062,8 +1062,8 @@ function AdminQuotations() {
                                                                 onClick={() => openConfirm("reject", quote)}
                                                                 disabled={isActing}
                                                                 className={`flex-1 inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 font-bold text-white transition ${isActing
-                                                                        ? "cursor-not-allowed bg-red-400"
-                                                                        : "bg-red-500 hover:bg-red-600"
+                                                                    ? "cursor-not-allowed bg-red-400"
+                                                                    : "bg-red-500 hover:bg-red-600"
                                                                     }`}
                                                             >
                                                                 <XCircle size={18} />
@@ -1074,8 +1074,8 @@ function AdminQuotations() {
                                                         <button
                                                             disabled
                                                             className={`flex-1 cursor-not-allowed rounded-2xl px-5 py-3.5 font-bold ${isDark
-                                                                    ? "bg-white/5 text-white/45"
-                                                                    : "bg-gray-100 text-gray-500"
+                                                                ? "bg-white/5 text-white/45"
+                                                                : "bg-gray-100 text-gray-500"
                                                                 }`}
                                                         >
                                                             This quotation is already {status.toLowerCase()}
@@ -1088,8 +1088,8 @@ function AdminQuotations() {
                                                             setExpandedId(isExpanded ? null : currentId)
                                                         }
                                                         className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 font-bold transition lg:w-[230px] ${isDark
-                                                                ? "border border-[#d4af37]/20 bg-[rgba(133,102,26,0.24)] text-[#f5cf67] hover:bg-[rgba(133,102,26,0.34)]"
-                                                                : "border border-[#d4af37] bg-[#fff8e6] text-[#0f4d3c] hover:bg-[#ffefbd]"
+                                                            ? "border border-[#d4af37]/20 bg-[rgba(133,102,26,0.24)] text-[#f5cf67] hover:bg-[rgba(133,102,26,0.34)]"
+                                                            : "border border-[#d4af37] bg-[#fff8e6] text-[#0f4d3c] hover:bg-[#ffefbd]"
                                                             }`}
                                                     >
                                                         <motion.span
@@ -1123,8 +1123,8 @@ function AdminQuotations() {
                                                         opacity: { duration: 0.22 },
                                                     }}
                                                     className={`border-t ${isDark
-                                                            ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
-                                                            : "border-[#e8efeb] bg-[#fcfcfb]"
+                                                        ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
+                                                        : "border-[#e8efeb] bg-[#fcfcfb]"
                                                         }`}
                                                 >
                                                     <motion.div
@@ -1136,8 +1136,8 @@ function AdminQuotations() {
                                                     >
                                                         <div
                                                             className={`rounded-[24px] border p-5 shadow-sm ${isDark
-                                                                    ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
-                                                                    : "border-[#e5ece8] bg-white"
+                                                                ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
+                                                                : "border-[#e5ece8] bg-white"
                                                                 }`}
                                                         >
                                                             <h3
@@ -1208,11 +1208,36 @@ function AdminQuotations() {
                                                                     value={quote.themePreference}
                                                                     isDark={isDark}
                                                                 />
-                                                                <DetailItem
-                                                                    label="Status"
-                                                                    value={quote.status || "Pending"}
-                                                                    isDark={isDark}
-                                                                />
+                                                                <div className="flex flex-col gap-1">
+                                                                    <label className={`text-xs font-bold uppercase tracking-wider ${isDark ? "text-white/70" : "text-slate-500"}`}>
+                                                                        Status
+                                                                    </label>
+                                                                    <select
+                                                                        value={quote.status || "Pending"}
+                                                                        onChange={async (e) => {
+                                                                            const newStatus = e.target.value;
+                                                                            try {
+                                                                                await quotationService.updateQuotationStatus(quote.id, newStatus);
+                                                                                refresh();
+                                                                            } catch (error) {
+                                                                                console.error("Status update error:", error);
+                                                                            }
+                                                                        }}
+                                                                        disabled={actionLoadingId === quote.id}
+                                                                        className={`rounded-xl px-3 py-2 text-sm font-semibold outline-none transition ${isDark
+                                                                            ? "border border-white/10 bg-[#0b1f1a] text-white focus:border-[#d4af37]/40 focus:ring-2 focus:ring-[#d4af37]/15"
+                                                                            : "border border-gray-300 bg-white text-[#0f4d3c] focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20"
+                                                                            }`}
+                                                                    >
+                                                                        <option value="Pending">Pending</option>
+                                                                        <option value="Processing">Processing</option>
+                                                                        <option value="Approved">Approved</option>
+                                                                        <option value="Confirmed">Confirmed</option>
+                                                                        <option value="Paid">Paid</option>
+                                                                        <option value="Rejected">Rejected</option>
+                                                                        <option value="Cancelled">Cancelled</option>
+                                                                    </select>
+                                                                </div>
                                                                 <DetailItem
                                                                     label="Package Price"
                                                                     value={formatCurrency(quote.packagePrice || 0)}
@@ -1260,8 +1285,8 @@ function AdminQuotations() {
                                                                 </p>
                                                                 <div
                                                                     className={`rounded-2xl border p-4 text-sm leading-6 ${isDark
-                                                                            ? "border-white/10 bg-[rgba(255,255,255,0.02)] text-[#dce9e4]"
-                                                                            : "border-[#e1ece8] bg-[#f8fbfa] text-slate-600"
+                                                                        ? "border-white/10 bg-[rgba(255,255,255,0.02)] text-[#dce9e4]"
+                                                                        : "border-[#e1ece8] bg-[#f8fbfa] text-slate-600"
                                                                         }`}
                                                                 >
                                                                     {quote.specialRequests || "No special requests."}
@@ -1272,8 +1297,8 @@ function AdminQuotations() {
                                                         <div className="space-y-5">
                                                             <div
                                                                 className={`rounded-[24px] border p-5 shadow-sm ${isDark
-                                                                        ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
-                                                                        : "border-[#e5ece8] bg-white"
+                                                                    ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
+                                                                    : "border-[#e5ece8] bg-white"
                                                                     }`}
                                                             >
                                                                 <h3
@@ -1295,8 +1320,8 @@ function AdminQuotations() {
                                                                                     delay: i * 0.02,
                                                                                 }}
                                                                                 className={`rounded-full border px-3 py-1 text-sm font-medium ${isDark
-                                                                                        ? "border-[#d4af37]/18 bg-[rgba(133,102,26,0.24)] text-[#f5cf67]"
-                                                                                        : "border-[#e5d390] bg-[#fff8e6] text-[#0f4d3c]"
+                                                                                    ? "border-[#d4af37]/18 bg-[rgba(133,102,26,0.24)] text-[#f5cf67]"
+                                                                                    : "border-[#e5d390] bg-[#fff8e6] text-[#0f4d3c]"
                                                                                     }`}
                                                                             >
                                                                                 {addon}
@@ -1315,8 +1340,8 @@ function AdminQuotations() {
 
                                                             <div
                                                                 className={`rounded-[24px] border p-5 shadow-sm ${isDark
-                                                                        ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
-                                                                        : "border-[#e5ece8] bg-white"
+                                                                    ? "border-white/10 bg-[rgba(255,255,255,0.02)]"
+                                                                    : "border-[#e5ece8] bg-white"
                                                                     }`}
                                                             >
                                                                 <h3
@@ -1339,8 +1364,8 @@ function AdminQuotations() {
                                                                                     delay: i * 0.02,
                                                                                 }}
                                                                                 className={`flex items-start gap-3 text-sm ${isDark
-                                                                                        ? "text-[#dce9e4]"
-                                                                                        : "text-slate-700"
+                                                                                    ? "text-[#dce9e4]"
+                                                                                    : "text-slate-700"
                                                                                     }`}
                                                                             >
                                                                                 <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#d4af37]" />
@@ -1404,15 +1429,15 @@ function SummaryCard({ icon: Icon, label, value, isDark }) {
             whileHover={{ y: -3 }}
             transition={{ type: "spring", stiffness: 220, damping: 18 }}
             className={`rounded-[22px] border p-4 shadow-sm ${isDark
-                    ? "border-white/10 bg-[linear-gradient(180deg,rgba(7,25,19,0.96)_0%,rgba(10,31,24,0.96)_100%)]"
-                    : "border-[#e2ebe7] bg-white"
+                ? "border-white/10 bg-[linear-gradient(180deg,rgba(7,25,19,0.96)_0%,rgba(10,31,24,0.96)_100%)]"
+                : "border-[#e2ebe7] bg-white"
                 }`}
         >
             <div className="flex items-center gap-3">
                 <div
                     className={`flex h-11 w-11 items-center justify-center rounded-2xl ${isDark
-                            ? "border border-[#22c58b]/18 bg-[linear-gradient(135deg,rgba(16,96,69,0.45)_0%,rgba(22,146,102,0.24)_100%)] text-[#98efcc]"
-                            : "bg-[linear-gradient(135deg,#edf8f3_0%,#dff1e8_100%)] text-[#0f4d3c]"
+                        ? "border border-[#22c58b]/18 bg-[linear-gradient(135deg,rgba(16,96,69,0.45)_0%,rgba(22,146,102,0.24)_100%)] text-[#98efcc]"
+                        : "bg-[linear-gradient(135deg,#edf8f3_0%,#dff1e8_100%)] text-[#0f4d3c]"
                         }`}
                 >
                     <Icon size={20} />
@@ -1440,14 +1465,14 @@ function CompactInfoCard({ icon: Icon, label, value, isDark }) {
     return (
         <div
             className={`rounded-[20px] border p-3 shadow-sm ${isDark
-                    ? "border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.02)_0%,rgba(255,255,255,0.015)_100%)]"
-                    : "border-[#e4ece8] bg-[linear-gradient(180deg,#ffffff_0%,#fbfdfc_100%)]"
+                ? "border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.02)_0%,rgba(255,255,255,0.015)_100%)]"
+                : "border-[#e4ece8] bg-[linear-gradient(180deg,#ffffff_0%,#fbfdfc_100%)]"
                 }`}
         >
             <div
                 className={`mb-2 flex h-9 w-9 items-center justify-center rounded-2xl ${isDark
-                        ? "bg-white/10 text-[#98efcc]"
-                        : "bg-[#edf8f3] text-[#0f4d3c]"
+                    ? "bg-white/10 text-[#98efcc]"
+                    : "bg-[#edf8f3] text-[#0f4d3c]"
                     }`}
             >
                 <Icon size={17} />
@@ -1472,8 +1497,8 @@ function InlineMeta({ icon: Icon, text, isDark }) {
     return (
         <div
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold ${isDark
-                    ? "border-white/10 bg-white/5 text-[#dce9e4]"
-                    : "border-[#dce7e2] bg-[#f8fbfa] text-[#0f4d3c]"
+                ? "border-white/10 bg-white/5 text-[#dce9e4]"
+                : "border-[#dce7e2] bg-[#f8fbfa] text-[#0f4d3c]"
                 }`}
         >
             <Icon size={14} />
@@ -1500,8 +1525,8 @@ function ConfirmMeta({ label, value, isDark }) {
     return (
         <div
             className={`rounded-2xl border px-4 py-3 ${isDark
-                    ? "border-white/10 bg-white/5"
-                    : "border-[#e3ece7] bg-white"
+                ? "border-white/10 bg-white/5"
+                : "border-[#e3ece7] bg-white"
                 }`}
         >
             <p

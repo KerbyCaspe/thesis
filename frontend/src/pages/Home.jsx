@@ -277,15 +277,7 @@ function Home() {
     };
 
     const handleGetQuotation = () => {
-        const clientUser = JSON.parse(localStorage.getItem("clientUser") || "null");
-        const isClientLoggedIn = localStorage.getItem("isClientLoggedIn") === "true";
-
-        if (clientUser && isClientLoggedIn) {
-            navigate("/client/quotation");
-        } else {
-            localStorage.setItem("redirectAfterLogin", "/client/quotation");
-            navigate("/login");
-        }
+        navigate("/quotation");
     };
 
     useEffect(() => {
@@ -422,6 +414,14 @@ function Home() {
                         Packages
                     </button>
 
+                    <button type="button" onClick={() => navigate("/menu")} className={navClass(false)}>
+                        Menu
+                    </button>
+
+                    <button type="button" onClick={() => navigate("/track-quotation")} className={navClass(false)}>
+                        Track Quotation
+                    </button>
+
                     <button type="button" onClick={() => scrollToSection("about")} className={navClass(activeSection === "about")}>
                         About
                     </button>
@@ -434,12 +434,6 @@ function Home() {
                         Contact
                     </button>
 
-                    <Link
-                        to="/login"
-                        className="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/10 px-4 py-2.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#0b4d3b]"
-                    >
-                        Login
-                    </Link>
                 </div>
                 <button
                     type="button"
@@ -470,6 +464,22 @@ function Home() {
                             Packages
                         </button>
 
+                        <button
+                            type="button"
+                            className={mobileLinkClass}
+                            onClick={() => navigate("/menu")}
+                        >
+                            Menu
+                        </button>
+
+                        <button
+                            type="button"
+                            className={mobileLinkClass}
+                            onClick={() => navigate("/track-quotation")}
+                        >
+                            Track Quotation
+                        </button>
+
                         <button type="button" className={mobileLinkClass} onClick={() => scrollToSection("about")}>
                             About
                         </button>
@@ -482,13 +492,6 @@ function Home() {
                             Contact
                         </button>
 
-                        <Link
-                            to="/login"
-                            className="mt-2 inline-flex items-center justify-center rounded-2xl bg-white px-4 py-3 font-semibold text-[#0b4d3b]"
-                            onClick={() => setMobileMenuOpen(false)}
-                        >
-                            Login
-                        </Link>
                     </div>
                 </div>
             )}
@@ -1205,8 +1208,16 @@ function Home() {
                         </div>
                     </div>
 
-                    <div className="relative mx-auto mt-10 max-w-6xl border-t border-white/10 pt-6 text-center text-white/75">
-                        © 2026 Ebit&apos;s Catering and Services. All rights reserved.
+                    <div className="relative mx-auto mt-10 flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center text-white/75 sm:flex-row sm:text-left">
+                        <p>© 2026 Ebit&apos;s Catering and Services. All rights reserved.</p>
+                        <Link
+                            to="/admin-login"
+                            aria-label="Open the administrator login page"
+                            className="inline-flex items-center gap-2 rounded-full border border-yellow-400/30 bg-white/5 px-4 py-2 text-xs font-bold text-white/70 transition hover:border-yellow-400/60 hover:bg-white/10 hover:text-yellow-300"
+                        >
+                            <ShieldCheck size={14} />
+                            Admin Login
+                        </Link>
                     </div>
                 </footer>
             </>

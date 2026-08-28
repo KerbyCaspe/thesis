@@ -87,9 +87,13 @@ function formatTime(timeStr) {
 function normalizeBooking(item) {
     if (!item || typeof item !== "object") return null;
 
+    const status = item.booking_status || item.status || "Pending";
+    const isConfirmed = ["approved", "confirmed", "paid"].includes(String(status).toLowerCase());
+
     return {
         id: item.id,
         bookingId: item.id,
+        quotationId: isConfirmed ? null : item.id,
         email: item.client_email || "",
         clientName: item.client_name || "",
         date: item.event_date || "",
@@ -99,9 +103,11 @@ function normalizeBooking(item) {
         packageName: item.package_name || "",
         classicMenu: item.notes || "",
         totalAmount: Number(item.total_price || 0),
-        status: item.booking_status || "Pending",
-        eventType: item.event_type || "Event Booking",
+        status: status,
+        eventType: item.event_type || "Event",
         createdAt: item.created_at || "",
+        isQuotation: !isConfirmed,
+        isBooking: isConfirmed,
     };
 }
 
@@ -109,8 +115,8 @@ function getApiBaseUrl() {
     const envUrl = import.meta.env.VITE_API_URL?.trim();
 
     if (!envUrl) {
-        console.warn("VITE_API_URL is missing. Using Render fallback.");
-        return "https://ebitscatering-production.up.railway.app/api";
+        console.warn("VITE_API_URL is missing. Using localhost fallback.");
+        return "http://localhost:8080/api";
     }
 
     const cleaned = envUrl.replace(/\/+$/, "");
@@ -244,14 +250,17 @@ export default function ClientBookings() {
 
     async function handleDeleteBooking(booking) {
         const normalizedStatus = String(booking.status || "").toLowerCase();
+        const isQuotation = booking.isQuotation;
+        const recordLabel = isQuotation ? "quotation" : "booking";
+        const recordId = isQuotation ? booking.quotationId : booking.bookingId;
 
         if (normalizedStatus !== "pending") {
-            alert("This booking cannot be deleted because it is already approved.");
+            alert(`This ${recordLabel} cannot be deleted because it is already approved.`);
             return;
         }
 
         const confirmed = window.confirm(
-            `Delete this booking?\n\n${booking.eventType || "Event Booking"} - Booking ID: ${booking.bookingId || booking.id
+            `Delete this ${recordLabel}?\n\n${booking.eventType || "Event"} - ${recordLabel.charAt(0).toUpperCase() + recordLabel.slice(1)} ID: ${recordId || booking.id
             }`
         );
 
@@ -272,13 +281,13 @@ export default function ClientBookings() {
             const data = await res.json().catch(() => ({}));
 
             if (!res.ok) {
-                throw new Error(data?.message || "Failed to delete booking.");
+                throw new Error(data?.message || `Failed to delete ${recordLabel}.`);
             }
 
             setBookings((prev) => prev.filter((item) => item.id !== booking.id));
         } catch (err) {
-            console.error("Delete booking error:", err);
-            alert(err.message || "Failed to delete booking.");
+            console.error(`Delete ${recordLabel} error:`, err);
+            alert(err.message || `Failed to delete ${recordLabel}.`);
         } finally {
             setDeletingId(null);
         }
@@ -336,16 +345,15 @@ export default function ClientBookings() {
                         <div className="max-w-3xl">
                             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-white/90">
                                 <Sparkles size={14} />
-                                Booking Overview
+                                Events Overview
                             </div>
 
                             <h1 className="mt-4 text-3xl font-extrabold tracking-tight md:text-5xl">
-                                My Bookings
+                                My Events
                             </h1>
 
                             <p className="mt-3 max-w-2xl text-sm font-semibold leading-7 text-white md:text-base">
-                                View your confirmed, approved, and pending event bookings
-                                with clearer details, readable records, and premium event tracking.
+                                View your confirmed bookings and pending quotations with clearer details, readable records, and premium event tracking.
                             </p>
 
                             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -373,9 +381,9 @@ export default function ClientBookings() {
 
                 <div className="grid gap-4 px-6 py-6 md:grid-cols-2 xl:grid-cols-4 md:px-8">
                     {[
-                        ["Total Bookings", summary.total, "text-[#10b981]"],
-                        ["Confirmed", summary.confirmed, "text-[#059669]"],
-                        ["Pending", summary.pending, "text-[#d97706]"],
+                        ["Total Events", summary.total, "text-[#10b981]"],
+                        ["Bookings", summary.confirmed, "text-[#059669]"],
+                        ["Quotations", summary.pending, "text-[#d97706]"],
                         ["Estimated Total", formatCurrency(summary.totalSpent), "text-[#10b981]"],
                     ].map(([label, value, color]) => (
                         <div key={label} className={`portal-panel-hover rounded-[28px] p-5 ${statCard}`}>
@@ -390,11 +398,11 @@ export default function ClientBookings() {
 
             {loading ? (
                 <motion.div variants={fadeUp} className="portal-card-premium px-6 py-14 text-center">
-                    <h2 className={`text-2xl font-extrabold ${titleColor}`}>Loading bookings...</h2>
+                    <h2 className={`text-2xl font-extrabold ${titleColor}`}>Loading events...</h2>
                 </motion.div>
             ) : error ? (
                 <motion.div variants={fadeUp} className={`rounded-[32px] px-6 py-14 text-center ${outlineCard}`}>
-                    <h2 className="text-2xl font-extrabold text-red-500">Failed to load bookings</h2>
+                    <h2 className="text-2xl font-extrabold text-red-500">Failed to load events</h2>
                     <p className={`mt-3 font-semibold ${subtitleColor}`}>{error}</p>
                 </motion.div>
             ) : bookings.length === 0 ? (
@@ -407,11 +415,11 @@ export default function ClientBookings() {
                     </div>
 
                     <h2 className={`mt-5 text-3xl font-extrabold tracking-tight ${titleColor}`}>
-                        No bookings yet
+                        No events yet
                     </h2>
 
                     <p className={`mx-auto mt-3 max-w-xl font-semibold ${subtitleColor}`}>
-                        Your booking records will appear here once your quotation is approved or confirmed.
+                        Your event records will appear here once your quotation is approved or confirmed.
                     </p>
 
                     <Link
@@ -426,6 +434,9 @@ export default function ClientBookings() {
                     {bookings.map((booking, index) => {
                         const bookingStatus = String(booking.status || "pending").toLowerCase();
                         const canDeleteBooking = bookingStatus === "pending";
+                        const isQuotation = booking.isQuotation;
+                        const recordLabel = isQuotation ? "Quotation" : "Booking";
+                        const recordId = isQuotation ? booking.quotationId : booking.bookingId;
 
                         return (
                             <motion.div
@@ -438,7 +449,7 @@ export default function ClientBookings() {
                                     <div>
                                         <div className="flex flex-wrap items-center gap-3">
                                             <h2 className={`text-2xl font-extrabold tracking-tight ${titleColor}`}>
-                                                {booking.eventType || "Event Booking"}
+                                                {booking.eventType || "Event"}
                                             </h2>
 
                                             <span
@@ -452,9 +463,9 @@ export default function ClientBookings() {
                                         </div>
 
                                         <p className={`mt-2 text-sm font-bold ${subtitleColor}`}>
-                                            Booking ID:{" "}
+                                            {recordLabel} ID:{" "}
                                             <span className={`font-extrabold ${strongText}`}>
-                                                {booking.bookingId || booking.id}
+                                                {recordId || booking.id}
                                             </span>
                                         </p>
                                     </div>

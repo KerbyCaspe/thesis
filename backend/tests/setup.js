@@ -1,8 +1,6 @@
 const request = require('supertest');
-const app = require('../server');
-
-// Test database setup - use test database
-process.env.DB_NAME = 'ebits_catering_test_db';
+const app = require('../app');
+const db = require('../config/db');
 
 // Global test setup
 beforeAll(async () => {
@@ -11,12 +9,13 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  // Cleanup test database if needed
   console.log('Cleaning up test environment...');
+  await db.promise().end();
 });
 
 // Export configured app for testing
 module.exports = {
   app,
-  request
+  request,
+  db
 };

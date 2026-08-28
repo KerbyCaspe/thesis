@@ -16,6 +16,7 @@ import {
     UserPlus,
     Star,
     LoaderCircle,
+    Package,
 } from "lucide-react";
 import { quotationService } from "../services/quotationService.js";
 
@@ -62,16 +63,6 @@ function getEditInitialState() {
         themePreference: "",
         specialRequests: "",
         status: "Confirmed",
-    };
-}
-
-function getEvaluationInitialState() {
-    return {
-        status: "Completed",
-        eventOutcome: "",
-        evaluationNotes: "",
-        clientSatisfaction: "Satisfied",
-        staffPerformance: "Good",
     };
 }
 
@@ -265,14 +256,9 @@ function mapQuotationToBooking(item) {
         assignedStaff: parseArrayField(
             item.assigned_staff || item.assignedStaff
         ),
-        eventOutcome: item.event_outcome || item.eventOutcome || "",
-        evaluationNotes: item.evaluation_notes || item.evaluationNotes || "",
-        clientSatisfaction:
-            item.client_satisfaction ||
-            item.clientSatisfaction ||
-            "Satisfied",
-        staffPerformance:
-            item.staff_performance || item.staffPerformance || "Good",
+        assignedInventory: parseArrayField(
+            item.assigned_inventory || item.assignedInventory
+        ),
         status: normalizeStatus(item.status || "pending"),
     };
 }
@@ -300,13 +286,13 @@ function AdminEventManagement() {
     const [saving, setSaving] = useState(false);
 
     const [staffInput, setStaffInput] = useState({});
+    const [staffDropdown, setStaffDropdown] = useState({});
+    const [availableStaff, setAvailableStaff] = useState([]);
+    const [inventoryInput, setInventoryInput] = useState({});
+    const [availableInventory, setAvailableInventory] = useState([]);
     const [selectedBooking, setSelectedBooking] = useState(null);
     const [showEditModal, setShowEditModal] = useState(false);
-    const [showEvaluateModal, setShowEvaluateModal] = useState(false);
     const [editForm, setEditForm] = useState(getEditInitialState());
-    const [evaluationForm, setEvaluationForm] = useState(
-        getEvaluationInitialState()
-    );
     const [popup, setPopup] = useState({
         open: false,
         type: "success",
@@ -364,7 +350,49 @@ function AdminEventManagement() {
 
     useEffect(() => {
         loadBookings();
+        loadAvailableStaff();
+        loadAvailableInventory();
     }, [loadBookings]);
+
+    const loadAvailableStaff = async () => {
+        try {
+            const API_BASE = import.meta.env.VITE_API_URL?.trim() || "http://localhost:8080/api";
+            const res = await fetch(`${API_BASE}/staff`, {
+                method: "GET",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                setAvailableStaff(Array.isArray(data) ? data : []);
+            }
+        } catch (error) {
+            console.error("Failed to load staff:", error);
+        }
+    };
+
+    const loadAvailableInventory = async () => {
+        try {
+            const API_BASE = import.meta.env.VITE_API_URL?.trim() || "http://localhost:8080/api";
+            const res = await fetch(`${API_BASE}/inventory`, {
+                method: "GET",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                setAvailableInventory(Array.isArray(data?.data) ? data.data : []);
+            }
+        } catch (error) {
+            console.error("Failed to load inventory:", error);
+        }
+    };
 
     useEffect(() => {
         if (popup.open) {
@@ -379,7 +407,7 @@ function AdminEventManagement() {
     }, [popup.open]);
 
     useEffect(() => {
-        if (showEditModal || showEvaluateModal) {
+        if (showEditModal) {
             document.body.style.overflow = "hidden";
         } else if (!popup.open) {
             document.body.style.overflow = "";
@@ -388,7 +416,7 @@ function AdminEventManagement() {
         return () => {
             document.body.style.overflow = "";
         };
-    }, [showEditModal, showEvaluateModal, popup.open]);
+    }, [showEditModal, popup.open]);
 
     const summary = useMemo(() => {
         return {
@@ -507,6 +535,108 @@ function AdminEventManagement() {
         }
     };
 
+    const handleAddInventory = async (booking) => {
+        const value = (inventoryInput[booking.id] || "").trim();
+        if (!value) return;
+
+        const current = Array.isArray(booking.assignedInventory)
+            ? booking.assignedInventory
+            : [];
+
+        const alreadyExists = current.some(
+            (item) => String(item).trim().toLowerCase() === value.toLowerCase()
+        );
+
+        if (alreadyExists) {
+            openPopup(
+                "error",
+                "Duplicate Inventory",
+                "That inventory item is already assigned to this event."
+            );
+            return;
+        }
+
+        const nextAssignedInventory = [...current, value];
+
+        try {
+            setSaving(true);
+
+            setBookings((prev) =>
+                prev.map((b) =>
+                    b.id === booking.id
+                        ? { ...b, assignedInventory: nextAssignedInventory }
+                        : b
+                )
+            );
+
+            await updateQuotationRecord(booking.id, {
+                assigned_inventory: JSON.stringify(nextAssignedInventory),
+                assignedInventory: nextAssignedInventory,
+                updated_at: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+            });
+
+            setInventoryInput((prev) => ({ ...prev, [booking.id]: "" }));
+
+            openPopup(
+                "success",
+                "Inventory Added",
+                "The inventory item was added successfully."
+            );
+        } catch (error) {
+            console.error("Failed to add inventory:", error);
+            await loadBookings();
+            openPopup(
+                "error",
+                "Update Failed",
+                error.message || "Failed to add inventory item."
+            );
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    const handleRemoveInventory = async (booking, itemName) => {
+        try {
+            setSaving(true);
+
+            const nextAssignedInventory = (booking.assignedInventory || []).filter(
+                (item) => item !== itemName
+            );
+
+            setBookings((prev) =>
+                prev.map((b) =>
+                    b.id === booking.id
+                        ? { ...b, assignedInventory: nextAssignedInventory }
+                        : b
+                )
+            );
+
+            await updateQuotationRecord(booking.id, {
+                assigned_inventory: JSON.stringify(nextAssignedInventory),
+                assignedInventory: nextAssignedInventory,
+                updated_at: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+            });
+
+            openPopup(
+                "success",
+                "Inventory Removed",
+                "The inventory item was removed successfully."
+            );
+        } catch (error) {
+            console.error("Failed to remove inventory:", error);
+            await loadBookings();
+            openPopup(
+                "error",
+                "Update Failed",
+                error.message || "Failed to remove inventory item."
+            );
+        } finally {
+            setSaving(false);
+        }
+    };
+
     const handleOpenEdit = (booking) => {
         setSelectedBooking(booking);
         setEditForm({
@@ -527,41 +657,15 @@ function AdminEventManagement() {
         setShowEditModal(true);
     };
 
-    const handleOpenEvaluate = (booking) => {
-        setSelectedBooking(booking);
-        setEvaluationForm({
-            status: capitalizeStatus(booking.status || "completed"),
-            eventOutcome: booking.eventOutcome || "",
-            evaluationNotes: booking.evaluationNotes || "",
-            clientSatisfaction: booking.clientSatisfaction || "Satisfied",
-            staffPerformance: booking.staffPerformance || "Good",
-        });
-        setShowEvaluateModal(true);
-    };
-
     const handleCloseEdit = () => {
         setSelectedBooking(null);
         setShowEditModal(false);
         setEditForm(getEditInitialState());
     };
 
-    const handleCloseEvaluate = () => {
-        setSelectedBooking(null);
-        setShowEvaluateModal(false);
-        setEvaluationForm(getEvaluationInitialState());
-    };
-
     const handleEditChange = (e) => {
         const { name, value } = e.target;
         setEditForm((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
-
-    const handleEvaluationChange = (e) => {
-        const { name, value } = e.target;
-        setEvaluationForm((prev) => ({
             ...prev,
             [name]: value,
         }));
@@ -618,46 +722,6 @@ function AdminEventManagement() {
                 "error",
                 "Update Failed",
                 error.message || "Failed to update event details."
-            );
-        } finally {
-            setSaving(false);
-        }
-    };
-
-    const handleSaveEvaluation = async (e) => {
-        e.preventDefault();
-        if (!selectedBooking) return;
-
-        try {
-            setSaving(true);
-
-            await updateQuotationRecord(selectedBooking.id, {
-                status: normalizeStatus(evaluationForm.status || "completed"),
-                event_outcome: evaluationForm.eventOutcome,
-                eventOutcome: evaluationForm.eventOutcome,
-                evaluation_notes: evaluationForm.evaluationNotes,
-                evaluationNotes: evaluationForm.evaluationNotes,
-                client_satisfaction: evaluationForm.clientSatisfaction,
-                clientSatisfaction: evaluationForm.clientSatisfaction,
-                staff_performance: evaluationForm.staffPerformance,
-                staffPerformance: evaluationForm.staffPerformance,
-                evaluated_at: new Date().toISOString(),
-                evaluatedAt: new Date().toISOString(),
-            });
-
-            await loadBookings();
-            handleCloseEvaluate();
-            openPopup(
-                "success",
-                "Event Evaluated",
-                "The event evaluation was saved successfully."
-            );
-        } catch (error) {
-            console.error("Failed to save evaluation:", error);
-            openPopup(
-                "error",
-                "Update Failed",
-                error.message || "Failed to save event evaluation."
             );
         } finally {
             setSaving(false);
@@ -947,23 +1011,53 @@ function AdminEventManagement() {
                                         )}
 
                                         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                                            <select
+                                                value={staffDropdown[booking.id] || ""}
+                                                onChange={(e) => {
+                                                    const selectedStaff = e.target.value;
+                                                    setStaffDropdown((prev) => ({
+                                                        ...prev,
+                                                        [booking.id]: selectedStaff,
+                                                    }));
+                                                    if (selectedStaff) {
+                                                        setStaffInput((prev) => ({
+                                                            ...prev,
+                                                            [booking.id]: selectedStaff,
+                                                        }));
+                                                    }
+                                                }}
+                                                className={`flex-1 rounded-2xl px-4 py-3 outline-none transition ${isDark
+                                                    ? "border border-white/10 bg-[#0b1f1a] text-white focus:border-[#d4af37]/40 focus:ring-2 focus:ring-[#d4af37]/15"
+                                                    : "border border-gray-300 bg-white text-[#0f4d3c] focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20"
+                                                    }`}
+                                            >
+                                                <option value="">Select staff from list...</option>
+                                                {availableStaff.map((staff) => (
+                                                    <option key={staff.id} value={staff.name}>
+                                                        {staff.name} ({staff.role})
+                                                    </option>
+                                                ))}
+                                            </select>
                                             <input
                                                 type="text"
                                                 value={staffInput[booking.id] || ""}
-                                                onChange={(e) =>
+                                                onChange={(e) => {
                                                     setStaffInput((prev) => ({
                                                         ...prev,
-                                                        [booking.id]:
-                                                            e.target.value,
-                                                    }))
-                                                }
+                                                        [booking.id]: e.target.value,
+                                                    }));
+                                                    setStaffDropdown((prev) => ({
+                                                        ...prev,
+                                                        [booking.id]: "",
+                                                    }));
+                                                }}
                                                 onKeyDown={(e) => {
                                                     if (e.key === "Enter") {
                                                         e.preventDefault();
                                                         handleAddStaff(booking);
                                                     }
                                                 }}
-                                                placeholder="Enter staff name"
+                                                placeholder="Or enter on-call staff name"
                                                 className={`flex-1 rounded-2xl px-4 py-3 outline-none transition ${isDark
                                                     ? "border border-white/10 bg-[#0b1f1a] text-white placeholder:text-white/35 focus:border-[#d4af37]/40 focus:ring-2 focus:ring-[#d4af37]/15"
                                                     : "border border-gray-300 bg-white text-[#0f4d3c] focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20"
@@ -983,29 +1077,143 @@ function AdminEventManagement() {
                                         </div>
                                     </motion.div>
 
-                                    <div className="grid gap-3 sm:grid-cols-2">
-                                        <motion.button
-                                            whileHover={{ y: -2, scale: 1.01 }}
-                                            whileTap={{ scale: 0.98 }}
-                                            onClick={() =>
-                                                handleOpenEdit(booking)
-                                            }
-                                            className="w-full rounded-2xl bg-[#0b4a3a] px-5 py-3 font-bold text-white transition hover:bg-[#09382d]"
-                                        >
-                                            Edit Event Details
-                                        </motion.button>
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: 0.15, duration: 0.3 }}
+                                        className={`mt-6 rounded-[24px] border p-5 ${isDark
+                                            ? "border-white/10 bg-white/5"
+                                            : "border-gray-200 bg-white"
+                                            }`}
+                                    >
+                                        <div className="mb-3 flex items-center gap-3">
+                                            <div
+                                                className={`flex h-11 w-11 items-center justify-center rounded-2xl ${isDark
+                                                    ? "bg-white/10 text-[#98efcc]"
+                                                    : "bg-[#edf8f3] text-[#0f4d3c]"
+                                                    }`}
+                                            >
+                                                <Package size={19} />
+                                            </div>
+                                            <h3
+                                                className={`text-xl font-extrabold ${isDark
+                                                    ? "text-white"
+                                                    : "text-[#0f4d3c]"
+                                                    }`}
+                                            >
+                                                Assigned Inventory
+                                            </h3>
+                                        </div>
 
-                                        <motion.button
-                                            whileHover={{ y: -2, scale: 1.01 }}
-                                            whileTap={{ scale: 0.98 }}
-                                            onClick={() =>
-                                                handleOpenEvaluate(booking)
-                                            }
-                                            className="w-full rounded-2xl bg-[#d4af37] px-5 py-3 font-bold text-[#0b4a3a] transition hover:bg-[#c79f23]"
-                                        >
-                                            Evaluate Event
-                                        </motion.button>
-                                    </div>
+                                        {Array.isArray(booking.assignedInventory) &&
+                                            booking.assignedInventory.length > 0 ? (
+                                            <div className="space-y-2">
+                                                {booking.assignedInventory.map(
+                                                    (item, itemIndex) => (
+                                                        <motion.div
+                                                            key={`${booking.id}-${item}-${itemIndex}`}
+                                                            initial={{
+                                                                opacity: 0,
+                                                                x: -10,
+                                                            }}
+                                                            animate={{
+                                                                opacity: 1,
+                                                                x: 0,
+                                                            }}
+                                                            transition={{
+                                                                duration: 0.25,
+                                                                delay:
+                                                                    itemIndex *
+                                                                    0.03,
+                                                            }}
+                                                            className={`flex items-center justify-between rounded-2xl border px-4 py-3 ${isDark
+                                                                ? "border-white/10 bg-white/5"
+                                                                : "border-gray-200 bg-white"
+                                                                }`}
+                                                        >
+                                                            <span
+                                                                className={`font-medium ${isDark
+                                                                    ? "text-white"
+                                                                    : "text-[#0f4d3c]"
+                                                                    }`}
+                                                            >
+                                                                {item}
+                                                            </span>
+                                                            <button
+                                                                onClick={() =>
+                                                                    handleRemoveInventory(
+                                                                        booking,
+                                                                        item
+                                                                    )
+                                                                }
+                                                                disabled={
+                                                                    saving
+                                                                }
+                                                                className="text-sm font-bold text-red-500 transition hover:scale-105 hover:text-red-600 disabled:opacity-50"
+                                                            >
+                                                                Remove
+                                                            </button>
+                                                        </motion.div>
+                                                    )
+                                                )}
+                                            </div>
+                                        ) : (
+                                            <div
+                                                className={`rounded-2xl border px-4 py-5 text-sm ${isDark
+                                                    ? "border-white/10 bg-white/5 text-[#b7cbc3]"
+                                                    : "border-dashed border-[#dce7e2] bg-[#f8fbf9] text-slate-500"
+                                                    }`}
+                                            >
+                                                No assigned inventory yet.
+                                            </div>
+                                        )}
+
+                                        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                                            <select
+                                                value={inventoryInput[booking.id] || ""}
+                                                onChange={(e) => {
+                                                    const selectedItem = e.target.value;
+                                                    setInventoryInput((prev) => ({
+                                                        ...prev,
+                                                        [booking.id]: selectedItem,
+                                                    }));
+                                                }}
+                                                className={`flex-1 rounded-2xl px-4 py-3 outline-none transition ${isDark
+                                                    ? "border border-white/10 bg-[#0b1f1a] text-white focus:border-[#d4af37]/40 focus:ring-2 focus:ring-[#d4af37]/15"
+                                                    : "border border-gray-300 bg-white text-[#0f4d3c] focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20"
+                                                    }`}
+                                            >
+                                                <option value="">Select inventory from list...</option>
+                                                {availableInventory.map((inv) => (
+                                                    <option key={inv.id} value={inv.itemName}>
+                                                        {inv.itemName} ({inv.category}) - {inv.availableQuantity} {inv.unit}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                            <motion.button
+                                                whileHover={{ y: -2, scale: 1.02 }}
+                                                whileTap={{ scale: 0.98 }}
+                                                onClick={() =>
+                                                    handleAddInventory(booking)
+                                                }
+                                                disabled={saving}
+                                                className="rounded-2xl bg-[#0b4a3a] px-5 py-3 font-bold text-white transition hover:bg-[#09382d] disabled:cursor-not-allowed disabled:opacity-60"
+                                            >
+                                                Add Inventory
+                                            </motion.button>
+                                        </div>
+                                    </motion.div>
+
+                                    <motion.button
+                                        whileHover={{ y: -2, scale: 1.01 }}
+                                        whileTap={{ scale: 0.98 }}
+                                        onClick={() =>
+                                            handleOpenEdit(booking)
+                                        }
+                                        className="w-full rounded-2xl bg-[#0b4a3a] px-5 py-3 font-bold text-white transition hover:bg-[#09382d]"
+                                    >
+                                        Edit Event Details
+                                    </motion.button>
                                 </div>
                             </div>
                         </MotionCard>
@@ -1253,188 +1461,6 @@ function AdminEventManagement() {
                                             whileTap={{ scale: 0.98 }}
                                             type="button"
                                             onClick={handleCloseEdit}
-                                            className="flex-1 rounded-2xl bg-[#d4af37] py-3.5 font-bold text-[#0b4a3a] transition hover:bg-[#c79f23]"
-                                        >
-                                            Cancel
-                                        </motion.button>
-                                    </div>
-                                </div>
-                            </form>
-                        </motion.div>
-                    </ModalShell>
-                )}
-            </AnimatePresence>
-
-            <AnimatePresence>
-                {showEvaluateModal && selectedBooking && (
-                    <ModalShell onClose={handleCloseEvaluate}>
-                        <motion.div
-                            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 24, scale: 0.98 }}
-                            transition={{ duration: 0.24 }}
-                            className={`flex max-h-[calc(100vh-2rem)] w-full max-w-4xl flex-col overflow-hidden rounded-[30px] border shadow-[0_25px_60px_rgba(0,0,0,0.20)] ${isDark
-                                ? "border-white/10 bg-[linear-gradient(180deg,rgba(10,33,27,0.99)_0%,rgba(13,40,32,0.99)_100%)]"
-                                : "border-gray-100 bg-white"
-                                }`}
-                        >
-                            <div
-                                className={`sticky top-0 z-20 border-b px-5 py-5 backdrop-blur-md sm:px-8 ${isDark
-                                    ? "border-white/10 bg-[rgba(11,31,26,0.94)]"
-                                    : "border-gray-100 bg-white/95"
-                                    }`}
-                            >
-                                <div className="flex items-start justify-between gap-4">
-                                    <div className="flex min-w-0 items-center gap-3">
-                                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#d4af37] text-[#0f4d3c]">
-                                            <ClipboardCheck size={22} />
-                                        </div>
-                                        <div className="min-w-0">
-                                            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#b99117]">
-                                                Event Evaluation
-                                            </p>
-                                            <h2
-                                                className={`truncate text-2xl font-extrabold sm:text-3xl ${isDark
-                                                    ? "text-white"
-                                                    : "text-[#0f4d3c]"
-                                                    }`}
-                                            >
-                                                Evaluate Event
-                                            </h2>
-                                            <p
-                                                className={`mt-1 text-sm ${isDark
-                                                    ? "text-[#b7cbc3]"
-                                                    : "text-slate-500"
-                                                    }`}
-                                            >
-                                                Review the event outcome and save
-                                                evaluation notes.
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <button
-                                        onClick={handleCloseEvaluate}
-                                        className={`rounded-full p-2 transition ${isDark
-                                            ? "text-white/70 hover:bg-white/10"
-                                            : "text-gray-500 hover:bg-gray-100"
-                                            }`}
-                                    >
-                                        <X size={24} />
-                                    </button>
-                                </div>
-                            </div>
-
-                            <form
-                                onSubmit={handleSaveEvaluation}
-                                className="flex min-h-0 flex-1 flex-col"
-                            >
-                                <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-8 sm:py-6">
-                                    <div className="grid gap-4 md:grid-cols-3">
-                                        <PreviewInfo
-                                            label="Client"
-                                            value={selectedBooking.fullName || "—"}
-                                            isDark={isDark}
-                                        />
-                                        <PreviewInfo
-                                            label="Event Type"
-                                            value={selectedBooking.eventType || "—"}
-                                            isDark={isDark}
-                                        />
-                                        <PreviewInfo
-                                            label="Event Date"
-                                            value={formatDate(
-                                                selectedBooking.eventDate
-                                            )}
-                                            isDark={isDark}
-                                        />
-                                    </div>
-
-                                    <SelectField
-                                        label="Event Status"
-                                        name="status"
-                                        value={evaluationForm.status}
-                                        onChange={handleEvaluationChange}
-                                        options={[
-                                            "Confirmed",
-                                            "Approved",
-                                            "Upcoming",
-                                            "Ongoing",
-                                            "Completed",
-                                            "Cancelled",
-                                        ]}
-                                        isDark={isDark}
-                                    />
-
-                                    <SelectField
-                                        label="Client Satisfaction"
-                                        name="clientSatisfaction"
-                                        value={evaluationForm.clientSatisfaction}
-                                        onChange={handleEvaluationChange}
-                                        options={[
-                                            "Very Satisfied",
-                                            "Satisfied",
-                                            "Neutral",
-                                            "Unsatisfied",
-                                        ]}
-                                        isDark={isDark}
-                                    />
-
-                                    <SelectField
-                                        label="Staff Performance"
-                                        name="staffPerformance"
-                                        value={evaluationForm.staffPerformance}
-                                        onChange={handleEvaluationChange}
-                                        options={[
-                                            "Excellent",
-                                            "Good",
-                                            "Average",
-                                            "Needs Improvement",
-                                        ]}
-                                        isDark={isDark}
-                                    />
-
-                                    <TextAreaField
-                                        label="Event Outcome"
-                                        name="eventOutcome"
-                                        value={evaluationForm.eventOutcome}
-                                        onChange={handleEvaluationChange}
-                                        placeholder="Describe the overall outcome of the event"
-                                        isDark={isDark}
-                                    />
-
-                                    <TextAreaField
-                                        label="Evaluation Notes"
-                                        name="evaluationNotes"
-                                        value={evaluationForm.evaluationNotes}
-                                        onChange={handleEvaluationChange}
-                                        placeholder="Add admin remarks, observations, or recommendations"
-                                        isDark={isDark}
-                                    />
-                                </div>
-
-                                <div
-                                    className={`sticky bottom-0 z-20 border-t px-5 py-4 backdrop-blur-md sm:px-8 ${isDark
-                                        ? "border-white/10 bg-[rgba(11,31,26,0.94)]"
-                                        : "border-gray-100 bg-white/95"
-                                        }`}
-                                >
-                                    <div className="flex flex-col gap-3 sm:flex-row">
-                                        <motion.button
-                                            whileHover={{ y: -2, scale: 1.01 }}
-                                            whileTap={{ scale: 0.98 }}
-                                            type="submit"
-                                            disabled={saving}
-                                            className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#0f4d3c] py-3.5 font-bold text-white transition hover:bg-[#0c3f31] disabled:cursor-not-allowed disabled:opacity-60"
-                                        >
-                                            Save Evaluation
-                                            <Star size={17} />
-                                        </motion.button>
-                                        <motion.button
-                                            whileHover={{ y: -2, scale: 1.01 }}
-                                            whileTap={{ scale: 0.98 }}
-                                            type="button"
-                                            onClick={handleCloseEvaluate}
                                             className="flex-1 rounded-2xl bg-[#d4af37] py-3.5 font-bold text-[#0b4a3a] transition hover:bg-[#c79f23]"
                                         >
                                             Cancel

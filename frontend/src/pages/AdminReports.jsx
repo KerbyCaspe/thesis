@@ -195,6 +195,8 @@ function AdminReports() {
     const [theme, setTheme] = useState(getCurrentTheme);
     const [records, setRecords] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
+    const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
 
     useEffect(() => {
         if (typeof document === "undefined") return undefined;
@@ -316,27 +318,79 @@ function AdminReports() {
         );
     }, [records]);
 
+    const filteredRecords = useMemo(() => {
+        return records.filter((record) => {
+            const date = new Date(record.eventDate || record.preferredDate || record.createdAt);
+            return date.getMonth() === selectedMonth && date.getFullYear() === selectedYear;
+        });
+    }, [records, selectedMonth, selectedYear]);
+
+    const filteredBookings = useMemo(() => {
+        return filteredRecords.filter((item) => item.isBookingLike);
+    }, [filteredRecords]);
+
+    const filteredQuotations = useMemo(() => filteredRecords, [filteredRecords]);
+
+    const filteredPayments = useMemo(() => {
+        return filteredRecords.flatMap((record) =>
+            (record.payments || []).map((payment, index) => ({
+                ...payment,
+                bookingId: payment.bookingId || record.bookingId,
+                clientName: payment.clientName || record.fullName,
+                paymentType: payment.paymentType || "Booking Payment",
+                paymentMethod: payment.paymentMethod || "Recorded Payment",
+                amount: normalizeNumber(
+                    payment.amount ||
+                    payment.paymentAmount ||
+                    payment.payment_amount
+                ),
+                createdAt:
+                    payment.createdAt || payment.updatedAt || record.eventDate,
+                paymentId:
+                    payment.paymentId ||
+                    payment.referenceNumber ||
+                    `P-${record.id}-${index + 1}`,
+            }))
+        );
+    }, [filteredRecords]);
+
+    const filteredExpenses = useMemo(() => {
+        return filteredRecords.flatMap((record) =>
+            (record.expenses || []).map((expense, index) => ({
+                ...expense,
+                bookingId: expense.bookingId || record.bookingId || "—",
+                clientName: expense.clientName || record.fullName || "—",
+                eventType: expense.eventType || record.eventType || "—",
+                category: expense.category || expense.type || "Expense",
+                amount: normalizeNumber(expense.amount),
+                createdAt:
+                    expense.createdAt || expense.updatedAt || record.eventDate,
+                expenseId: expense.expenseId || `EXP-${record.id}-${index + 1}`,
+            }))
+        );
+    }, [filteredRecords]);
+
     const summary = useMemo(() => {
-        const totalRevenue = bookings.reduce(
+        const totalRevenue = filteredBookings.reduce(
             (sum, item) => sum + normalizeNumber(item.totalAmount),
             0
         );
 
-        const totalCollected = payments.reduce(
+        const totalCollected = filteredPayments.reduce(
             (sum, item) => sum + normalizeNumber(item.amount),
             0
         );
 
-        const totalExpenses = expenses.reduce(
+        const totalExpenses = filteredExpenses.reduce(
             (sum, item) => sum + normalizeNumber(item.amount),
             0
         );
 
-        const approvedQuotations = quotations.filter((item) =>
+        const approvedQuotations = filteredQuotations.filter((item) =>
             ["approved", "confirmed", "paid"].includes(normalizeStatus(item.status))
         ).length;
 
-        const pendingQuotations = quotations.filter(
+        const pendingQuotations = filteredQuotations.filter(
             (item) => normalizeStatus(item.status) === "pending"
         ).length;
 
@@ -345,7 +399,7 @@ function AdminReports() {
         ).length;
 
         return {
-            totalBookings: bookings.length,
+            totalBookings: filteredBookings.length,
             totalRevenue,
             totalCollected,
             totalExpenses,
@@ -355,10 +409,10 @@ function AdminReports() {
             totalInquiries: inquiries.length,
             repliedInquiries,
         };
-    }, [bookings, payments, expenses, quotations, inquiries]);
+    }, [filteredBookings, filteredPayments, filteredExpenses, filteredQuotations, inquiries]);
 
     const bookingReportRows = useMemo(() => {
-        return bookings.map((booking) => [
+        return filteredBookings.map((booking) => [
             booking.bookingId,
             booking.fullName,
             booking.eventType,
@@ -369,10 +423,10 @@ function AdminReports() {
             formatCurrency(booking.balance),
             booking.status,
         ]);
-    }, [bookings]);
+    }, [filteredBookings]);
 
     const quotationReportRows = useMemo(() => {
-        return quotations.map((item) => [
+        return filteredQuotations.map((item) => [
             item.quotationId,
             item.fullName,
             item.eventType,
@@ -381,10 +435,10 @@ function AdminReports() {
             formatCurrency(item.estimatedTotal),
             item.status,
         ]);
-    }, [quotations]);
+    }, [filteredQuotations]);
 
     const paymentReportRows = useMemo(() => {
-        return payments.map((item) => [
+        return filteredPayments.map((item) => [
             item.paymentId,
             item.bookingId || "—",
             item.clientName,
@@ -393,10 +447,10 @@ function AdminReports() {
             formatCurrency(item.amount),
             formatDate(item.createdAt),
         ]);
-    }, [payments]);
+    }, [filteredPayments]);
 
     const expenseReportRows = useMemo(() => {
-        return expenses.map((item) => [
+        return filteredExpenses.map((item) => [
             item.bookingId || "—",
             item.clientName || "—",
             item.eventType || "—",
@@ -404,7 +458,7 @@ function AdminReports() {
             formatCurrency(item.amount),
             formatDate(item.createdAt),
         ]);
-    }, [expenses]);
+    }, [filteredExpenses]);
 
     const inquiryReportRows = useMemo(() => {
         return inquiries.map((item) => [
@@ -850,6 +904,72 @@ function AdminReports() {
             <motion.section
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.05 }}
+                className={`overflow-hidden rounded-[28px] border ${shellCard}`}
+            >
+                <div className={`border-b p-6 ${isDark ? "border-white/10" : "border-gray-100"}`}>
+                    <h2 className={`text-2xl font-black ${isDark ? "text-white" : "text-[#0f4d3c]"}`}>
+                        Filter Reports by Period
+                    </h2>
+                    <p className={`mt-1 text-sm ${isDark ? "text-[#b4c8c0]" : "text-gray-500"}`}>
+                        Select month and year to filter report data.
+                    </p>
+                </div>
+                <div className="p-6">
+                    <div className="flex flex-wrap gap-4">
+                        <div className="flex-1 min-w-[200px]">
+                            <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isDark ? "text-white/70" : "text-slate-500"}`}>
+                                Month
+                            </label>
+                            <select
+                                value={selectedMonth}
+                                onChange={(e) => setSelectedMonth(Number(e.target.value))}
+                                className={`w-full rounded-xl px-4 py-3 text-sm font-semibold outline-none transition ${isDark
+                                    ? "border border-white/10 bg-[#0b1f1a] text-white focus:border-[#d4af37]/40 focus:ring-2 focus:ring-[#d4af37]/15"
+                                    : "border border-gray-300 bg-white text-[#0f4d3c] focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20"
+                                    }`}
+                            >
+                                <option value={0}>January</option>
+                                <option value={1}>February</option>
+                                <option value={2}>March</option>
+                                <option value={3}>April</option>
+                                <option value={4}>May</option>
+                                <option value={5}>June</option>
+                                <option value={6}>July</option>
+                                <option value={7}>August</option>
+                                <option value={8}>September</option>
+                                <option value={9}>October</option>
+                                <option value={10}>November</option>
+                                <option value={11}>December</option>
+                            </select>
+                        </div>
+                        <div className="flex-1 min-w-[200px]">
+                            <label className={`block text-xs font-bold uppercase tracking-wider mb-2 ${isDark ? "text-white/70" : "text-slate-500"}`}>
+                                Year
+                            </label>
+                            <select
+                                value={selectedYear}
+                                onChange={(e) => setSelectedYear(Number(e.target.value))}
+                                className={`w-full rounded-xl px-4 py-3 text-sm font-semibold outline-none transition ${isDark
+                                    ? "border border-white/10 bg-[#0b1f1a] text-white focus:border-[#d4af37]/40 focus:ring-2 focus:ring-[#d4af37]/15"
+                                    : "border border-gray-300 bg-white text-[#0f4d3c] focus:border-[#d4af37] focus:ring-2 focus:ring-[#d4af37]/20"
+                                    }`}
+                            >
+                                {[2024, 2025, 2026, 2027, 2028].map((year) => (
+                                    <option key={year} value={year}>{year}</option>
+                                ))}
+                            </select>
+                        </div>
+                    </div>
+                    <div className={`mt-4 rounded-xl px-4 py-3 text-sm ${isDark ? "bg-white/5 text-[#b7cbc3]" : "bg-gray-50 text-slate-600"}`}>
+                        Showing reports for <span className="font-bold">{new Date(selectedYear, selectedMonth).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
+                    </div>
+                </div>
+            </motion.section>
+
+            <motion.section
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.08 }}
                 className={`overflow-hidden rounded-[28px] border ${shellCard}`}
             >
@@ -989,8 +1109,8 @@ function SummaryCard({ theme, title, value, icon: Icon, delay = 0 }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay }}
             className={`rounded-[26px] border p-5 ${isDark
-                    ? "border-white/10 bg-[linear-gradient(180deg,rgba(7,25,19,0.96)_0%,rgba(10,31,24,0.96)_100%)] shadow-[0_16px_50px_rgba(0,0,0,0.22)]"
-                    : "border-white/70 bg-white/90 shadow-[0_16px_50px_rgba(15,23,42,0.07)]"
+                ? "border-white/10 bg-[linear-gradient(180deg,rgba(7,25,19,0.96)_0%,rgba(10,31,24,0.96)_100%)] shadow-[0_16px_50px_rgba(0,0,0,0.22)]"
+                : "border-white/70 bg-white/90 shadow-[0_16px_50px_rgba(15,23,42,0.07)]"
                 }`}
         >
             <div className="flex items-start justify-between gap-4">
@@ -1001,8 +1121,8 @@ function SummaryCard({ theme, title, value, icon: Icon, delay = 0 }) {
                     </h2>
                 </div>
                 <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${isDark
-                        ? "bg-[linear-gradient(135deg,rgba(212,175,55,0.18),rgba(212,175,55,0.08))] text-[#f4d97a] ring-1 ring-[#d4af37]/30"
-                        : "bg-[linear-gradient(135deg,rgba(212,175,55,0.16),rgba(255,248,230,1))] text-[#b99117] ring-1 ring-[#ecd891]"
+                    ? "bg-[linear-gradient(135deg,rgba(212,175,55,0.18),rgba(212,175,55,0.08))] text-[#f4d97a] ring-1 ring-[#d4af37]/30"
+                    : "bg-[linear-gradient(135deg,rgba(212,175,55,0.16),rgba(255,248,230,1))] text-[#b99117] ring-1 ring-[#ecd891]"
                     }`}>
                     <Icon className="h-6 w-6" />
                 </div>
@@ -1016,8 +1136,8 @@ function SummaryLine({ theme, label, value }) {
 
     return (
         <div className={`flex items-center justify-between rounded-[20px] border px-4 py-4 shadow-sm ${isDark
-                ? "border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.03))]"
-                : "border-gray-100 bg-[linear-gradient(135deg,#ffffff,#f8fafc)]"
+            ? "border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.03))]"
+            : "border-gray-100 bg-[linear-gradient(135deg,#ffffff,#f8fafc)]"
             }`}>
             <span className={`text-sm ${isDark ? "text-[#b4c8c0]" : "text-gray-600"}`}>{label}</span>
             <span className={`font-black ${isDark ? "text-white" : "text-[#0f4d3c]"}`}>{value}</span>
@@ -1035,15 +1155,15 @@ function ReportButton({ theme, label, description, onClick, icon: Icon, delay = 
             transition={{ duration: 0.3, delay }}
             onClick={onClick}
             className={`group rounded-[24px] border p-4 text-left shadow-sm transition hover:-translate-y-1 ${isDark
-                    ? "border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.03))] hover:border-[#d4af37]/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.18)]"
-                    : "border-[#dce5eb] bg-[linear-gradient(135deg,#ffffff,#f8fafc)] hover:border-[#d4af37] hover:shadow-[0_16px_40px_rgba(15,23,42,0.08)]"
+                ? "border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.03))] hover:border-[#d4af37]/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.18)]"
+                : "border-[#dce5eb] bg-[linear-gradient(135deg,#ffffff,#f8fafc)] hover:border-[#d4af37] hover:shadow-[0_16px_40px_rgba(15,23,42,0.08)]"
                 }`}
         >
             <div className="flex items-start justify-between gap-4">
                 <div>
                     <div className={`flex h-11 w-11 items-center justify-center rounded-2xl transition ${isDark
-                            ? "bg-[rgba(34,197,139,0.12)] text-[#98efcc] group-hover:bg-[#d4af37] group-hover:text-[#0f2c24]"
-                            : "bg-[#0f4d3c] text-white group-hover:bg-[#d4af37] group-hover:text-[#0f2c24]"
+                        ? "bg-[rgba(34,197,139,0.12)] text-[#98efcc] group-hover:bg-[#d4af37] group-hover:text-[#0f2c24]"
+                        : "bg-[#0f4d3c] text-white group-hover:bg-[#d4af37] group-hover:text-[#0f2c24]"
                         }`}>
                         <Icon className="h-5 w-5" />
                     </div>
@@ -1057,8 +1177,8 @@ function ReportButton({ theme, label, description, onClick, icon: Icon, delay = 
             </div>
 
             <div className={`mt-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] ${isDark
-                    ? "bg-[rgba(212,175,55,0.12)] text-[#f4d97a]"
-                    : "bg-[#fff8e6] text-[#9b7510]"
+                ? "bg-[rgba(212,175,55,0.12)] text-[#f4d97a]"
+                : "bg-[#fff8e6] text-[#9b7510]"
                 }`}>
                 <Printer className="h-3.5 w-3.5" />
                 Print Report

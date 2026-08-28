@@ -5,6 +5,14 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
+    "migrate:quotations": "node migrations/add_quotations_columns.js",
+    "migrate:packages": "node migrations/ensure_packages_table.js",
+    "migrate:operations": "node migrations/add_operational_tables.js",
+    "migrate:bookings": "node migrations/add_bookings_columns.js",
+    "migrate:lifecycle": "node migrations/add_booking_lifecycle.js",
+    "migrate": "npm run migrate:quotations && npm run migrate:bookings && npm run migrate:packages && npm run migrate:operations && npm run migrate:lifecycle",
+    "repair:quotation-totals": "node migrations/recalculate_quotation_totals.js",
+    "backup": "node scripts/backup_database.js",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"

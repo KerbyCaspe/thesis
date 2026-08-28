@@ -20,6 +20,195 @@ import {
 } from "lucide-react";
 import logo from "../assets/logo.png";
 
+const debutPackages = [
+    {
+        id: "diamond-debut",
+        title: "Diamond Debut Package",
+        price: "₱135,000",
+        rawPrice: 135000,
+        pax: "100 pax",
+        includedPax: 100,
+        category: "Debut Package",
+        eventType: "Debut",
+        features: [
+            "Complete debut setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "Two on-the-day coordinators",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Two-hour unlimited mobile bar",
+            "Two-tier thematic cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer with same-day edit video",
+            "Aerial shot",
+            "Hair and makeup artist",
+            "LED wall (9 × 12 feet)",
+            "Free use of mannequin",
+            "Sintra board or welcome board",
+            "18 artificial lighted candles",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+    {
+        id: "platinum-debut",
+        title: "Platinum Debut Package",
+        price: "₱120,000",
+        rawPrice: 120000,
+        pax: "100 pax",
+        includedPax: 100,
+        category: "Debut Package",
+        eventType: "Debut",
+        features: [
+            "Complete debut setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "Two on-the-day coordinators",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Two-hour unlimited mobile bar",
+            "Two-tier thematic cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer with same-day edit video",
+            "Aerial shot",
+            "Hair and makeup artist",
+            "AVP projector with white screen",
+            "Free use of mannequin",
+            "Sintra board or welcome board",
+            "18 artificial lighted candles",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+    {
+        id: "gold-debut",
+        title: "Gold Debut Package",
+        price: "₱105,000",
+        rawPrice: 105000,
+        pax: "100 pax",
+        includedPax: 100,
+        category: "Debut Package",
+        eventType: "Debut",
+        features: [
+            "Complete debut setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "Two on-the-day coordinators",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Two-hour unlimited mobile bar",
+            "Two-tier thematic cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer",
+            "MTV highlights with free aerial shot",
+            "Free use of mannequin",
+            "Sintra board or welcome board",
+            "18 artificial lighted candles",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+    {
+        id: "classic-debut",
+        title: "Classic Debut Package",
+        price: "₱62,000",
+        rawPrice: 62000,
+        pax: "100 pax",
+        includedPax: 100,
+        category: "Debut Package",
+        eventType: "Debut",
+        features: [
+            "Complete debut setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "On-the-day coordinator",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Free use of mannequin",
+            "18 artificial lighted candles",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+];
+
 const weddingPackages = [
     {
         id: "basic-wedding",
@@ -31,22 +220,15 @@ const weddingPackages = [
         category: "Wedding Package",
         eventType: "Wedding",
         features: [
-            "2 Main Course",
-            "Soup / Pasta / Salad / Dessert",
-            "Round Tables with Cloth",
-            "Charger Plates (VIP)",
-            "Buffet Table Setup",
-            "Complete Cutleries",
-            "Waiters & Food Attendants",
-            "Bottomless Drinks",
-            "Elegant Couch",
-            "Red Carpet",
-            "Wedding Arch",
-            "Backdrop",
-            "Photo Booth (2 hrs)",
-            "Host with Program",
-            "Free Dove",
-            "Free Bottle of Wine",
+            "2 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Basic table centerpiece",
+            "Standard backdrop",
         ],
     },
     {
@@ -59,20 +241,16 @@ const weddingPackages = [
         category: "Wedding Package",
         eventType: "Wedding",
         features: [
-            "2 Main Course",
-            "Soup / Pasta / Dessert",
-            "Table Setup",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "Bottomless Drinks",
-            "Sounds & Lights",
-            "Speakers",
-            "Wireless Microphones",
-            "DJ",
-            "Photobooth (2 hrs)",
-            "Host with Program",
-            "Free Dove",
-            "Free Bottle of Wine",
+            "3 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Flower centerpiece",
+            "Elegant backdrop",
+            "Cake",
         ],
     },
     {
@@ -85,21 +263,17 @@ const weddingPackages = [
         category: "Wedding Package",
         eventType: "Wedding",
         features: [
-            "3 Main Course",
-            "Full Catering Setup",
-            "VIP Charger Plates",
-            "Buffet Setup",
-            "Complete Cutleries",
-            "Waiters & Staff",
-            "Bottomless Drinks",
-            "Sounds & Lights",
-            "Host with Program",
-            "Photo Coverage",
-            "Unlimited Shots",
-            "Flashdrive",
-            "Cake (2-tier)",
-            "Free Dove",
-            "Free Wine",
+            "4 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Premium flower centerpiece",
+            "Themed backdrop",
+            "Cake",
+            "Photobooth",
         ],
     },
     {
@@ -112,21 +286,19 @@ const weddingPackages = [
         category: "Wedding Package",
         eventType: "Wedding",
         features: [
-            "3 Main Course",
-            "Full Catering Setup",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "Bottomless Drinks",
-            "Sounds & Lights",
-            "Host",
-            "Photo Coverage",
-            "Photobooth",
+            "5 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Premium flower centerpiece",
+            "Themed backdrop",
             "Cake",
-            "HMUA (Hair & Make-up)",
-            "Grooming",
-            "Free Dove",
-            "Free Wine",
-            "Free Sash",
+            "Photobooth",
+            "Host",
+            "Lights and sounds",
         ],
     },
     {
@@ -139,150 +311,272 @@ const weddingPackages = [
         category: "Wedding Package",
         eventType: "Wedding",
         features: [
-            "3 Main Course",
-            "Full Catering Setup",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "Bottomless Drinks",
-            "Sounds & Lights",
-            "Host",
-            "Photo & Video Coverage",
-            "MTV Highlights",
-            "Photobooth",
+            "6 main courses",
+            "Soup, pasta, dessert",
+            "Rice",
+            "Drinks",
+            "Complete dining setup",
+            "Skirted buffet table",
+            "Uniformed waiters",
+            "Premium flower centerpiece",
+            "Themed backdrop",
             "Cake",
-            "HMUA",
-            "Grooming",
-            "Free Dove",
-            "Free Wine",
-            "Free Sash",
-            "Free Mannequin",
+            "Photobooth",
+            "Host",
+            "Lights and sounds",
+            "Coordinator",
+            "Event styling",
         ],
     },
 ];
 
-const debutPackages = [
+const kiddiePackages = [
     {
-        id: "classic-debut",
-        title: "Classic Debut",
-        price: "₱48,000",
-        rawPrice: 48000,
+        id: "premium-kiddie",
+        title: "Premium Kiddie Party Package",
+        price: "₱88,000",
+        rawPrice: 88000,
         pax: "100 pax",
         includedPax: 100,
-        category: "Debut Package",
-        eventType: "Debut",
+        category: "Kiddie Party Package",
+        eventType: "Birthday",
         features: [
-            "Elegant Stage Backdrop",
-            "Debutante’s Elegant Couch",
-            "Red Carpet on the Aisle",
-            "Flower Arch",
-            "18 Candles Standee",
-            "3 Main Course",
-            "Soup / Pasta / Salad / Dessert",
-            "Bottomless Iced Tea & Purified Water",
-            "Complete Catering Set-up",
-            "Tiffany Chairs with Cushion and Ribbons",
-            "Round Tables with Cloth & Centerpiece",
-            "Buffet Table with Chafing Dishes",
-            "Cake & Gift Table Setup",
-            "Complete Cutleries",
-            "Waiters & Food Attendants",
-            "18 Fresh Stemmed Roses",
-            "18 Candles",
+            "Kiddie setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "30 kiddie chairs and tables",
+            "Kids' menu: spaghetti, fried chicken, hotdog with mallows, dessert, rice, drinks",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Lights and sounds with DJ",
+            "Clown, magician, or host",
+            "Two-hour unlimited photobooth",
+            "Two-tier themed cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer",
+            "MTV highlights with free aerial shots",
+            "Same-day edit video",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Two on-the-day coordinators",
+            "30 pieces of loot bags",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Number standee",
+            "Sintra board",
+            "Happy Birthday neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
         ],
     },
     {
-        id: "rising-star-debut",
-        title: "Rising Star Package",
-        price: "₱55,000",
-        rawPrice: 55000,
+        id: "ultimate-kiddie",
+        title: "Ultimate Kiddie Party Package",
+        price: "₱75,000",
+        rawPrice: 75000,
         pax: "100 pax",
         includedPax: 100,
-        category: "Debut Package",
-        eventType: "Debut",
+        category: "Kiddie Party Package",
+        eventType: "Birthday",
         features: [
-            "Elegant Stage Backdrop with Name",
-            "Debutante’s Couch",
-            "Red Carpet",
-            "Flower Arch",
-            "18 Candles Standee",
-            "3 Main Course",
-            "Soup / Pasta / Salad / Dessert",
-            "Bottomless Drinks",
-            "Complete Catering Set-up",
-            "Tiffany Chairs",
-            "Buffet & Table Setup",
-            "Waiters & Attendants",
-            "18 Roses",
-            "18 Candles",
-            "Wine for Toasting",
-            "Basic Sounds and Lights",
+            "Kiddie setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "30 kiddie chairs and tables",
+            "Kids' menu: spaghetti, fried chicken, hotdog with mallows, dessert, rice, drinks",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Lights and sounds with DJ",
+            "Clown, magician, or host",
+            "Two-hour unlimited photobooth",
+            "Two-tier themed cake",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer with free aerial shots",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "On-the-day coordinator",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Number standee",
+            "Sintra board",
+            "Happy Birthday neon light signage",
+            "Food tasting",
+            "Free transportation around Dasmariñas",
         ],
     },
     {
-        id: "all-star-debut",
-        title: "All Star Debut Package",
-        price: "₱70,000",
-        rawPrice: 70000,
+        id: "supreme-kiddie",
+        title: "Supreme Kiddie Party Package",
+        price: "₱52,000",
+        rawPrice: 52000,
         pax: "100 pax",
         includedPax: 100,
-        category: "Debut Package",
-        eventType: "Debut",
+        category: "Kiddie Party Package",
+        eventType: "Birthday",
         features: [
-            "Elegant Stage Backdrop with Name",
-            "Debutante’s Couch",
-            "Red Carpet",
-            "Flower Arch",
-            "18 Candles Standee",
-            "3 Main Course",
-            "Full Catering Setup",
-            "Bottomless Drinks",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "18 Roses",
-            "18 Candles",
-            "Wine for Toasting",
-            "2-tier Debut Cake",
-            "Photobooth (2 hrs)",
-            "Customized Sintra Board",
-            "Host with Program",
-            "Sounds and Lights",
+            "Kiddie setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "30 kiddie chairs and tables",
+            "Kids' menu: spaghetti, fried chicken, hotdog with mallows, dessert, rice, drinks",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Lights and sounds with DJ",
+            "Clown, magician, or host",
+            "Two-hour unlimited photobooth",
+            "On-the-day coordinator",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Number standee",
+            "Happy Birthday neon light signage",
+            "Food tasting",
+            "Free transportation around Dasmariñas",
         ],
     },
     {
-        id: "diamond-elite-debut",
-        title: "Diamond Elite Debut Package",
-        price: "₱80,000",
-        rawPrice: 80000,
+        id: "classic-kiddie",
+        title: "Classic Kiddie Party Package",
+        price: "₱40,000",
+        rawPrice: 40000,
         pax: "100 pax",
         includedPax: 100,
-        category: "Debut Package",
-        eventType: "Debut",
+        category: "Kiddie Party Package",
+        eventType: "Birthday",
         features: [
-            "Elegant Backdrop with Name",
-            "Debutante Couch",
-            "Red Carpet",
-            "Flower Arch",
-            "18 Candles Standee",
-            "4 Main Course",
-            "Soup / Pasta / Salad / Dessert",
-            "Bottomless Drinks",
-            "Complete Catering Setup",
-            "Tiffany Chairs",
-            "Buffet Setup",
-            "Waiters & Staff",
-            "18 Roses",
-            "18 Candles",
-            "Wine for Toasting",
-            "2-tier Cake",
-            "Photobooth",
-            "Customized Sintra Board",
-            "Host with Program",
-            "Sounds and Lights",
-            "Projector with Screen",
-            "Sweets Table",
-            "Program Coordinator",
-            "Debut Assistant",
-            "Free use of Mannequin",
+            "Kiddie setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "30 kiddie chairs and tables",
+            "Kids' menu: spaghetti, fried chicken, hotdog with mallows, dessert, rice, drinks",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Number standee",
+            "Happy Birthday neon light signage",
+            "Food tasting",
+            "Free transportation around Dasmariñas",
+        ],
+    },
+];
+
+const christeningPackages = [
+    {
+        id: "supreme-christening",
+        title: "Supreme Christening Package",
+        price: "₱81,000",
+        rawPrice: 81000,
+        pax: "100 pax",
+        includedPax: 100,
+        category: "Christening Package",
+        eventType: "Christening",
+        features: [
+            "Complete catering setup",
+            "Red carpet",
+            "Tiffany chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Two-hour unlimited photobooth",
+            "On-the-day photographer with pre-photoshoot",
+            "On-the-day videographer with MTV highlights",
+            "Two-tier thematic cake",
+            "Professional event host",
+            "Lights and sounds with DJ",
+            "Grazing table with five kinds of fruits",
+            "Kakanin: sapin-sapin, puto, pitchi",
+            "Cookies and biscuits",
+            "Nachos and chips",
+            "Brewed coffee and juice",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
+        ],
+    },
+    {
+        id: "deluxe-christening",
+        title: "Deluxe Christening Package",
+        price: "₱53,000",
+        rawPrice: 53000,
+        pax: "100 pax",
+        includedPax: 100,
+        category: "Christening Package",
+        eventType: "Christening",
+        features: [
+            "Complete catering setup",
+            "Red carpet",
+            "Monoblock chairs",
+            "Round tables",
+            "Table napkins",
+            "Balloon or flower centerpiece",
+            "Entrance arch",
+            "Complete dining setup (glasses, flatware, silverware, goblets, cutlery)",
+            "Skirted buffet table with elegant chafing dishes",
+            "Uniformed waiters and servers",
+            "Three main courses: Beef/Pork, Chicken, Fish/Vegetables",
+            "Dessert",
+            "Rice",
+            "Drinks",
+            "Two-hour unlimited photobooth",
+            "On-the-day photographer with pre-photoshoot",
+            "One-tier thematic cake",
+            "Elegant backdrop",
+            "Couch for the celebrant",
+            "Neon light signage",
+            "Food tasting",
+            "Free transportation within limited areas",
         ],
     },
 ];
@@ -294,61 +588,82 @@ const addOns = [
     { name: "Photo/Video", price: "₱15,000", icon: <Camera className="h-5 w-5" /> },
     { name: "SDE", price: "₱27,000", icon: <Sparkles className="h-5 w-5" /> },
 ];
-const classicMenus = [
-    {
-        name: "Classic A",
-        description: "Served with Rice, Iced Tea, and Water.",
-        items: [
-            "Creamy Carbonara",
-            "Chicken Cordon Bleu",
-            "Vegetable",
-            "Pork Asado",
-            "Fish Fillet with Tartar Sauce",
-            "Buko Pandan",
-        ],
-    },
-    {
-        name: "Classic B",
-        description: "Served with Rice, Iced Tea, and Water.",
-        items: [
-            "Pancit Malabon",
-            "Sliced Roast Pork with Mushroom Sauce",
-            "Breaded Baked Chicken",
-            "Buttered Mixed Seafood",
-            "Vegetable",
-            "Buko Salad",
-        ],
-    },
-    {
-        name: "Classic C",
-        description: "Served with Rice, Iced Tea, and Water.",
-        items: [
-            "Spaghetti",
-            "Vegetable",
-            "Seafood Kare Kare",
-            "Grilled Pork with Mushroom Sauce",
-            "Chicken Pastel",
-            "Fruit Cocktail Salad",
-        ],
-    },
-    {
-        name: "Classic D",
-        description: "Served with Rice, Iced Tea, and Water.",
-        items: [
-            "Mac and Cheese",
-            "Pork Caldereta",
-            "Vegetable",
-            "Chicken Teriyaki",
-            "Sweet and Sour Fish",
-            "Coffee Jelly",
-        ],
-    },
-];
 
+const menuCategories = {
+    beef: [
+        "Beef Broccoli",
+        "Beef Stroganoff",
+        "Beef with Mushroom",
+        "Beef Mechado",
+        "Beef Caldereta",
+        "Beef Kare-Kare",
+        "Beef Teriyaki",
+    ],
+    chicken: [
+        "Chicken Cordon Bleu",
+        "Chicken Teriyaki",
+        "Orange Chicken",
+        "Breaded Baked Chicken",
+        "Chicken Fillet with Gravy Sauce",
+        "Fried Chicken",
+        "Chicken Pastel",
+        "Chicken Afritada",
+        "Chicken Fillet Ala King",
+    ],
+    pork: [
+        "Pork Hamonado",
+        "Pork Caldereta",
+        "Sweet and Sour Pork",
+        "Grilled Pork with Mushroom Sauce",
+        "Pork Mechado",
+        "Pork Menudo",
+        "Pork Loin with Gravy Sauce",
+    ],
+    vegetables: [
+        "Chopsuey",
+        "Green Peas with Quail Egg",
+        "Mixed Vegetables with Quail Egg",
+        "Stir-Fry Vegetables",
+    ],
+    fish: [
+        "Sweet and Sour Fish",
+        "Fish Fillet with Tartar Sauce",
+        "Seafood Kare-Kare",
+    ],
+    pastaAndNoodles: [
+        "Baked Macaroni",
+        "Creamy Carbonara",
+        "Pasta Alfredo",
+        "Spaghetti",
+        "Pancit Canton",
+        "Pancit Bihon",
+    ],
+    desserts: [
+        "Buko Salad",
+        "Fruit Salad",
+        "Buko Pandan",
+        "Coffee Jelly",
+        "Mango Sago",
+    ],
+    drinks: [
+        "Iced Tea",
+        "Red Iced Tea",
+        "Lemon Iced Tea",
+        "Pineapple Juice",
+        "Blue Lemonade",
+        "Cucumber Lemonade",
+        "Sago Gulaman",
+        "Fresh Lemonade",
+        "Fresh Fruit Shake",
+        "Iced Coffee",
+    ],
+};
 
 const fallbackPackages = [
-    ...weddingPackages,
     ...debutPackages,
+    ...kiddiePackages,
+    ...christeningPackages,
+    ...weddingPackages,
 ];
 
 function getApiBaseUrl() {
@@ -455,6 +770,12 @@ function normalizePackageFromAPI(item, index = 0) {
         item?.eventType || item?.event_type || item?.category || item?.type || packageGroup,
         title
     );
+    const fallbackMatch = fallbackPackages.find(
+        (pkg) =>
+            String(pkg.id || "").toLowerCase() ===
+                String(item?.id || item?.package_id || "").toLowerCase() ||
+            String(pkg.title || "").toLowerCase() === title.toLowerCase()
+    );
 
     const rawPriceValue =
         item?.rawPrice ??
@@ -473,18 +794,22 @@ function normalizePackageFromAPI(item, index = 0) {
         item?.good_for ??
         item?.guests ??
         item?.pax ??
+        fallbackMatch?.includedPax ??
         null;
 
     const includedPax = rawIncludedPax != null
         ? Number(String(rawIncludedPax).replace(/[^0-9.]/g, "")) || null
         : null;
 
-    const features = safeArray(
+    const apiFeatures = safeArray(
         item?.features ||
         item?.inclusions ||
         item?.package_inclusions ||
         item?.description
     );
+    const features = apiFeatures.length
+        ? apiFeatures
+        : safeArray(fallbackMatch?.features);
 
     return {
         id: item?.id || item?.package_id || `${eventType}-${title}-${index}`,
@@ -768,46 +1093,6 @@ function StatCard({ item, index, featured = false }) {
         </motion.div>
     );
 }
-function ClassicMenuCard({ menu, index }) {
-    const menuItems = Array.isArray(menu?.items) ? menu.items : [];
-
-    return (
-        <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            custom={index}
-            variants={cardReveal}
-            whileHover={{ y: -8, scale: 1.015 }}
-            className="group relative overflow-hidden rounded-[28px] border border-[#e8e2d6] bg-white p-6 shadow-[0_10px_28px_rgba(0,0,0,0.05)] transition hover:shadow-[0_22px_60px_rgba(212,165,20,0.18)]"
-        >
-            <div className="absolute right-0 top-0 h-24 w-24 translate-x-6 -translate-y-6 rounded-full bg-[#f2bf2f]/10 blur-2xl" />
-
-            <div className="relative z-10 mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fbf4df] text-[#c99d1a] shadow-[0_8px_20px_rgba(212,165,20,0.08)]">
-                <Star className="h-5 w-5" />
-            </div>
-
-            <h3 className="relative z-10 text-xl font-black text-[#0b4d3b] md:text-2xl">
-                {menu.name}
-            </h3>
-
-            <p className="relative z-10 mt-3 text-sm leading-6 text-slate-500">
-                {menu.description}
-            </p>
-
-            <ul className="relative z-10 mt-5 space-y-3">
-                {menuItems.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm text-slate-700">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#fff3cf]">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-[#c99d1a]" />
-                        </span>
-                        <span>{item}</span>
-                    </li>
-                ))}
-            </ul>
-        </motion.div>
-    );
-}
 function AddOnCard({ addon, index }) {
     return (
         <motion.div
@@ -843,10 +1128,9 @@ function AddOnCard({ addon, index }) {
 function Packages({ embedded = false }) {
     const navigate = useNavigate();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [activeTab, setActiveTab] = useState("classicMenus");
+    const [activeTab, setActiveTab] = useState("wedding");
     const [packagesFromAPI, setPackagesFromAPI] = useState([]);
 
-    const classicMenusRef = useRef(null);
     const weddingRef = useRef(null);
     const debutRef = useRef(null);
     const otherPackagesRef = useRef(null);
@@ -926,29 +1210,12 @@ function Packages({ embedded = false }) {
             const isWedding = eventType === "wedding" || group.includes("wedding");
             const isDebut = eventType === "debut" || group.includes("debut");
             const isMenu = eventType === "classic menu" || group.includes("classic menu") || group === "menu";
-            const isAddOn = eventType === "add-on" || group.includes("add");
+            const isAddOn = eventType === "add-on" || group.includes("add-on");
 
             return !isWedding && !isDebut && !isMenu && !isAddOn;
         });
     }, [livePackages]);
-    const liveClassicMenus = useMemo(() => {
-        const filtered = packagesFromAPI.filter((item) => {
-            const group = String(
-                item.packageGroup || item.category || item.eventType || ""
-            ).toLowerCase();
 
-            return group.includes("classic menu") || group.includes("menu");
-        });
-
-        if (filtered.length === 0) return classicMenus;
-
-        return filtered.map((item) => ({
-            name: item.title || item.name,
-            description:
-                item.description || "Served with Rice, Iced Tea, and Water.",
-            items: Array.isArray(item.features) ? item.features : [],
-        }));
-    }, [packagesFromAPI]);
     const liveAddOns = useMemo(() => {
         const filtered = packagesFromAPI.filter((item) => {
             const group = String(item.packageGroup || item.category || item.eventType || "").toLowerCase();
@@ -993,22 +1260,12 @@ function Packages({ embedded = false }) {
     );
 
     const handleGetQuotation = (selectedPackage) => {
-        const isClientLoggedIn = localStorage.getItem("isClientLoggedIn") === "true";
-        const clientUser = JSON.parse(localStorage.getItem("clientUser") || "null");
-
         localStorage.setItem("selectedPackage", JSON.stringify(selectedPackage));
-
-        if (isClientLoggedIn && clientUser) {
-            navigate("/client/quotation");
-        } else {
-            localStorage.setItem("redirectAfterLogin", "/client/quotation");
-            navigate("/login");
-        }
+        navigate("/quotation");
     };
 
     const scrollToSection = (section) => {
         const map = {
-            classicMenus: classicMenusRef,
             wedding: weddingRef,
             debut: debutRef,
             other: otherPackagesRef,
@@ -1029,7 +1286,6 @@ function Packages({ embedded = false }) {
 
     useEffect(() => {
         const sections = [
-            { key: "classicMenus", ref: classicMenusRef },
             { key: "wedding", ref: weddingRef },
             { key: "debut", ref: debutRef },
             { key: "other", ref: otherPackagesRef },
@@ -1064,7 +1320,6 @@ function Packages({ embedded = false }) {
         "block rounded-2xl px-4 py-3 text-base font-semibold text-white transition hover:bg-white/10";
 
     const navTabs = [
-        { key: "classicMenus", label: "Classic Menus" },
         { key: "wedding", label: "Wedding" },
         { key: "debut", label: "Debut" },
         ...(liveOtherPackages.length > 0
@@ -1104,33 +1359,6 @@ function Packages({ embedded = false }) {
                         Packages
                     </Link>
 
-                    <Link
-                        to="/#about"
-                        className="relative px-1 pb-1 font-medium text-white transition after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:rounded-full after:bg-[#f5c94a] hover:text-[#f5c94a] hover:after:w-full after:transition-all"
-                    >
-                        About
-                    </Link>
-
-                    <Link
-                        to="/#gallery"
-                        className="relative px-1 pb-1 font-medium text-white transition after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:rounded-full after:bg-[#f5c94a] hover:text-[#f5c94a] hover:after:w-full after:transition-all"
-                    >
-                        Gallery
-                    </Link>
-
-                    <Link
-                        to="/#contact"
-                        className="relative px-1 pb-1 font-medium text-white transition after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:rounded-full after:bg-[#f5c94a] hover:text-[#f5c94a] hover:after:w-full after:transition-all"
-                    >
-                        Contact
-                    </Link>
-
-                    <Link
-                        to="/login"
-                        className="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/10 px-4 py-2.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#0b4d3b]"
-                    >
-                        Login
-                    </Link>
                 </nav>
 
                 <button
@@ -1164,13 +1392,6 @@ function Packages({ embedded = false }) {
                                     onClick={() => setMobileMenuOpen(false)}
                                 >
                                     Packages
-                                </Link>
-                                <Link
-                                    to="/login"
-                                    className="mt-2 inline-flex items-center justify-center rounded-2xl bg-white px-4 py-3 font-semibold text-[#0b4d3b]"
-                                    onClick={() => setMobileMenuOpen(false)}
-                                >
-                                    Login
                                 </Link>
                             </div>
                         </motion.div>
@@ -1428,25 +1649,6 @@ function Packages({ embedded = false }) {
                     </div>
                 </div>
             </motion.div>
-        </section>
-        <section
-            ref={classicMenusRef}
-            className="bg-[#f6f3ec] px-5 py-20 md:px-10 md:py-24 lg:px-20"
-        >
-            <div className="mx-auto max-w-6xl">
-                <SectionTitle
-                    eyebrow="Menu Selection"
-                    title="Classic"
-                    highlight="Menus"
-                    desc="Choose from Classic A, B, C, and D menu selections when requesting a quotation."
-                />
-
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                    {liveClassicMenus.map((menu, index) => (
-                        <ClassicMenuCard key={menu.name} menu={menu} index={index} />
-                    ))}
-                </div>
-            </div>
         </section>
         <section
             ref={weddingRef}

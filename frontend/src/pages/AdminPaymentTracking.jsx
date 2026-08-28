@@ -104,6 +104,10 @@ function mapQuotationToPaymentRow(item) {
     return {
         ...item,
         bookingId:
+            item.booking_code ||
+            (item.linked_booking_id
+                ? `B${String(item.linked_booking_id).padStart(5, "0")}`
+                : null) ||
             item.booking_id ||
             item.bookingId ||
             item.quotation_id ||
@@ -211,9 +215,15 @@ function AdminPaymentTracking() {
                     .map(mapQuotationToPaymentRow)
                     .filter(
                         (item) =>
-                            !["cancelled", "rejected"].includes(
-                                normalizeStatus(item.status)
-                            )
+                            [
+                                "approved",
+                                "confirmed",
+                                "paid",
+                                "upcoming",
+                                "ongoing",
+                                "completed",
+                            ].includes(normalizeStatus(item.status)) &&
+                            Boolean(item.linked_booking_id || item.booking_code)
                     )
                 : [];
 

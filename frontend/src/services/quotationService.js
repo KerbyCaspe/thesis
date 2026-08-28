@@ -2,8 +2,8 @@ function getApiBaseUrl() {
   const envUrl = import.meta.env.VITE_API_URL?.trim();
 
   if (!envUrl) {
-    console.warn("VITE_API_URL is missing. Using Railway fallback.");
-    return "https://ebitscatering-production.up.railway.app/api";
+    console.warn("VITE_API_URL is missing. Using localhost fallback.");
+    return "http://localhost:8080/api";
   }
 
   const cleaned = envUrl.replace(/\/+$/, "");
@@ -53,6 +53,29 @@ async function handleResponse(response) {
 }
 
 export const quotationService = {
+  async getEmailVerificationConfig() {
+    const response = await fetch(`${API_BASE_URL}/email-verification/config`);
+    return handleResponse(response);
+  },
+
+  async requestEmailVerification(email) {
+    const response = await fetch(`${API_BASE_URL}/email-verification/request`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    return handleResponse(response);
+  },
+
+  async verifyEmailCode(email, code) {
+    const response = await fetch(`${API_BASE_URL}/email-verification/verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, code }),
+    });
+    return handleResponse(response);
+  },
+
   async createQuotation(payload) {
     const response = await fetch(`${API_BASE_URL}/quotations`, {
       method: "POST",

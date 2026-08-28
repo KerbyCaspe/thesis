@@ -2,6 +2,7 @@ const db = require("../config/db");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
+const { getJwtSecret } = require("../config/security");
 
 const signToken = (user) => {
     return jwt.sign(
@@ -11,15 +12,15 @@ const signToken = (user) => {
             role: user.role,
             name: user.name,
         },
-        process.env.JWT_SECRET || "secretkey",
+        getJwtSecret(),
         { expiresIn: "1d" }
     );
 };
 
 const cookieOptions = {
     httpOnly: true,
-    secure: true,
-    sameSite: "none",
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     maxAge: 24 * 60 * 60 * 1000,
     path: "/",
 };
@@ -192,6 +193,13 @@ exports.login = (req, res) => {
                     });
                 }
 
+                if (String(user.role || "").trim().toLowerCase() !== "admin") {
+                    return res.status(403).json({
+                        success: false,
+                        message: "This login is for administrators only.",
+                    });
+                }
+
                 const token = signToken(user);
                 res.cookie("token", token, cookieOptions);
 
@@ -221,8 +229,8 @@ exports.login = (req, res) => {
 exports.logout = (req, res) => {
     res.clearCookie("token", {
         httpOnly: true,
-        secure: true,
-        sameSite: "none",
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
         path: "/",
     });
 

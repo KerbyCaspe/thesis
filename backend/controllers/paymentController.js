@@ -1,4 +1,5 @@
 const db = require("../config/db");
+const { recordAuditLog } = require("../utils/auditLogger");
 
 exports.getPayments = (req, res) => {
     db.query("SELECT * FROM payments ORDER BY id DESC", (err, results) => {
@@ -86,7 +87,7 @@ exports.createPayment = (req, res) => {
         notes || null,
     ];
 
-    db.query(query, values, (err, result) => {
+    db.query(query, values, async (err, result) => {
         if (err) {
             console.error("Create payment error:", err);
             return res.status(500).json({
@@ -94,6 +95,14 @@ exports.createPayment = (req, res) => {
                 error: err.message,
             });
         }
+
+        await recordAuditLog({
+            req,
+            action: "payment.created",
+            entityType: "payment",
+            entityId: result.insertId,
+            after: { bookingId: booking_id, amount: numericAmount, status: payment_status || "pending" },
+        });
 
         return res.status(201).json({
             message: "Payment created successfully",
@@ -155,7 +164,7 @@ exports.updatePayment = (req, res) => {
         id,
     ];
 
-    db.query(query, values, (err, result) => {
+    db.query(query, values, async (err, result) => {
         if (err) {
             console.error("Update payment error:", err);
             return res.status(500).json({
@@ -168,6 +177,14 @@ exports.updatePayment = (req, res) => {
             return res.status(404).json({ message: "Payment not found" });
         }
 
+        await recordAuditLog({
+            req,
+            action: "payment.updated",
+            entityType: "payment",
+            entityId: id,
+            after: { bookingId: booking_id, amount: numericAmount, status: payment_status || "pending" },
+        });
+
         return res.status(200).json({ message: "Payment updated successfully" });
     });
 };
@@ -175,7 +192,7 @@ exports.updatePayment = (req, res) => {
 exports.deletePayment = (req, res) => {
     const { id } = req.params;
 
-    db.query("DELETE FROM payments WHERE id = ?", [id], (err, result) => {
+    db.query("DELETE FROM payments WHERE id = ?", [id], async (err, result) => {
         if (err) {
             console.error("Delete payment error:", err);
             return res.status(500).json({
@@ -187,6 +204,13 @@ exports.deletePayment = (req, res) => {
         if (!result || result.affectedRows === 0) {
             return res.status(404).json({ message: "Payment not found" });
         }
+
+        await recordAuditLog({
+            req,
+            action: "payment.deleted",
+            entityType: "payment",
+            entityId: id,
+        });
 
         return res.status(200).json({ message: "Payment deleted successfully" });
     });

@@ -60,8 +60,8 @@ function getApiBaseUrl() {
     const envUrl = import.meta.env.VITE_API_URL?.trim();
 
     if (!envUrl) {
-        console.warn("VITE_API_URL is missing. Using Railway fallback.");
-        return "https://ebitscatering-production.up.railway.app/api";
+        console.warn("VITE_API_URL is missing. Using localhost fallback.");
+        return "http://localhost:8080/api";
     }
 
     const cleaned = envUrl.replace(/\/+$/, "");

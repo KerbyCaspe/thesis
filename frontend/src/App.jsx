@@ -2,20 +2,14 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 
 import Home from "./pages/Home";
 import Packages from "./pages/Packages";
+import Menu from "./pages/Menu";
 import Quotation from "./pages/Quotation";
+import TrackQuotation from "./pages/TrackQuotation";
+import BookingStatus from "./pages/BookingStatus";
 import Login from "./pages/Login";
 import ResetPassword from "./pages/ResetPassword";
-import ClientRegister from "./pages/ClientRegister";
 import Inquiry from "./pages/Inquiry";
 
-import ClientPortalLayout from "./components/ClientPortalLayout";
-import ClientDashboard from "./pages/ClientDashboard";
-import ClientBookings from "./pages/ClientBookings";
-import ClientCalendar from "./pages/ClientCalendar";
-import ClientQuotations from "./pages/ClientQuotations";
-import ClientInquiries from "./pages/ClientInquiries";
-
-import AdminLogin from "./pages/AdminLogin";
 import AdminLayout from "./layouts/AdminLayout";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminFinancialManagement from "./pages/AdminFinancialManagement";
@@ -33,16 +27,40 @@ import AdminReports from "./pages/AdminReports";
 import AdminInquiryManagement from "./pages/AdminInquiryManagement";
 import AdminPackages from "./pages/AdminPackages";
 
-function ProtectedClientRoute({ children }) {
-  const clientUser = JSON.parse(localStorage.getItem("clientUser") || "null");
-  const isClientLoggedIn = localStorage.getItem("isClientLoggedIn") === "true";
+function ProtectedAdminRoute({ children }) {
+  let adminUser = null;
 
-  if (!clientUser || !isClientLoggedIn) {
-    localStorage.setItem("redirectAfterLogin", window.location.pathname);
-    return <Navigate to="/login" replace />;
+  try {
+    adminUser = JSON.parse(localStorage.getItem("adminUser") || "null");
+  } catch {
+    adminUser = null;
+  }
+
+  const isAdminLoggedIn = localStorage.getItem("adminAuth") === "true";
+
+  if (!adminUser || adminUser.role !== "admin" || !isAdminLoggedIn) {
+    return <Navigate to="/admin-login" replace />;
   }
 
   return children;
+}
+
+function AdminLoginRoute() {
+  let adminUser = null;
+
+  try {
+    adminUser = JSON.parse(localStorage.getItem("adminUser") || "null");
+  } catch {
+    adminUser = null;
+  }
+
+  const isAdminLoggedIn = localStorage.getItem("adminAuth") === "true";
+
+  if (adminUser?.role === "admin" && isAdminLoggedIn) {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
+
+  return <Login />;
 }
 
 function App() {
@@ -51,38 +69,34 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/packages" element={<Packages />} />
+        <Route path="/menu" element={<Menu />} />
         <Route path="/inquiry" element={<Inquiry />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/client-login" element={<Login />} />
-        <Route path="/register" element={<ClientRegister />} />
-        <Route path="/client-register" element={<ClientRegister />} />
+        <Route path="/quotation" element={<Quotation mode="public" />} />
+        <Route path="/track-quotation" element={<TrackQuotation />} />
+        <Route path="/booking-status" element={<BookingStatus />} />
+        <Route path="/login" element={<Navigate to="/admin-login" replace />} />
+        <Route path="/admin-login" element={<AdminLoginRoute />} />
+        <Route path="/client-login" element={<Navigate to="/" replace />} />
+        <Route path="/register" element={<Navigate to="/" replace />} />
+        <Route path="/client-register" element={<Navigate to="/" replace />} />
         <Route path="/reset-password" element={<ResetPassword />} />
 
-        <Route
-          path="/quotation"
-          element={<Navigate to="/client/quotation" replace />}
-        />
+        <Route path="/client" element={<Navigate to="/" replace />} />
+        <Route path="/client/dashboard" element={<Navigate to="/" replace />} />
+        <Route path="/client/quotation" element={<Navigate to="/quotation" replace />} />
+        <Route path="/client/quotations" element={<Navigate to="/track-quotation" replace />} />
+        <Route path="/client/bookings" element={<Navigate to="/track-quotation" replace />} />
+        <Route path="/client/calendar" element={<Navigate to="/track-quotation" replace />} />
+        <Route path="/client/inquiries" element={<Navigate to="/inquiry" replace />} />
 
         <Route
-          path="/client"
+          path="/admin"
           element={
-            <ProtectedClientRoute>
-              <ClientPortalLayout />
-            </ProtectedClientRoute>
+            <ProtectedAdminRoute>
+              <AdminLayout />
+            </ProtectedAdminRoute>
           }
         >
-          <Route index element={<Navigate to="dashboard" replace />} />
-          <Route path="dashboard" element={<ClientDashboard />} />
-          <Route path="quotation" element={<Quotation mode="client" />} />
-          <Route path="quotations" element={<ClientQuotations />} />
-          <Route path="bookings" element={<ClientBookings />} />
-          <Route path="calendar" element={<ClientCalendar />} />
-          <Route path="inquiries" element={<ClientInquiries />} />
-        </Route>
-
-        <Route path="/admin-login" element={<AdminLogin />} />
-
-        <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="inquiries" element={<AdminInquiryManagement />} />

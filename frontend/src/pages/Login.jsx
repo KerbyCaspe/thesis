@@ -2,11 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import logoImage from "../assets/logo.png";
 import {
-    signInWithPopup,
-    signInWithRedirect,
-    getRedirectResult,
-} from "firebase/auth";
-import {
     Eye,
     EyeOff,
     ShieldCheck,
@@ -18,7 +13,6 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Swal from "sweetalert2";
-import { auth, googleProvider } from "../firebase";
 import { authService } from "../services/authService";
 
 function Login() {
@@ -28,17 +22,6 @@ function Login() {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-
-    const getRedirectAfterLogin = (role) => {
-        const redirectPath = localStorage.getItem("redirectAfterLogin");
-
-        if (redirectPath) {
-            localStorage.removeItem("redirectAfterLogin");
-            return redirectPath;
-        }
-
-        return role === "admin" ? "/admin/dashboard" : "/client/dashboard";
-    };
 
     const clearSession = () => {
         localStorage.removeItem("user");
@@ -61,41 +44,6 @@ function Login() {
         document.documentElement.style.colorScheme = "light";
         document.body.classList.remove("dark");
         document.documentElement.classList.remove("dark");
-    };
-
-    const saveClientSession = ({
-        id = null,
-        name,
-        email,
-        photo = "",
-        token = "",
-    }) => {
-        const safeEmail = email?.trim().toLowerCase() || "";
-        const finalName = name?.trim() || safeEmail.split("@")[0] || "Client";
-
-        const userData = {
-            id,
-            name: finalName,
-            email: safeEmail,
-            photo,
-            role: "client",
-        };
-
-        clearSession();
-
-        localStorage.setItem("user", JSON.stringify(userData));
-        localStorage.setItem("clientUser", JSON.stringify(userData));
-        localStorage.setItem("clientName", finalName);
-        localStorage.setItem("clientEmail", safeEmail);
-        localStorage.setItem("currentClientName", finalName);
-        localStorage.setItem("currentClientEmail", safeEmail);
-        localStorage.setItem("isClientLoggedIn", "true");
-
-        if (token) {
-            localStorage.setItem("token", token);
-            localStorage.setItem("clientToken", token);
-            localStorage.setItem("authToken", token);
-        }
     };
 
     const saveAdminSession = ({
@@ -152,60 +100,8 @@ function Login() {
         });
     };
 
-    const finishGoogleLogin = async (googleUser) => {
-        const data = await authService.googleLogin({
-            email: googleUser.email,
-            name: googleUser.displayName,
-            photo: googleUser.photoURL,
-        });
-
-        if (!data?.user) {
-            throw new Error("Google login failed.");
-        }
-
-        saveClientSession({
-            id: data.user.id || null,
-            name: data.user.name || googleUser.displayName || "",
-            email: data.user.email || googleUser.email || "",
-            photo: data.user.photo || googleUser.photoURL || "",
-            token: data.token || "",
-        });
-
-        Swal.fire({
-            ...swalBase,
-            icon: "success",
-            title: "Google Login Successful",
-            text: "You are now signed in.",
-            timer: 1400,
-            showConfirmButton: false,
-        });
-
-        setTimeout(
-            () => navigate(getRedirectAfterLogin("client"), { replace: true }),
-            1000
-        );
-    };
-
     useEffect(() => {
         forceLightLoginTheme();
-    }, []);
-
-    useEffect(() => {
-        const resolveRedirectLogin = async () => {
-            try {
-                const result = await getRedirectResult(auth);
-                if (result?.user) {
-                    setIsLoading(true);
-                    await finishGoogleLogin(result.user);
-                }
-            } catch (err) {
-                console.error("Google redirect login error:", err);
-            } finally {
-                setIsLoading(false);
-            }
-        };
-
-        resolveRedirectLogin();
     }, []);
 
     const handleLogin = async (e) => {
@@ -229,29 +125,12 @@ function Login() {
                 return;
             }
 
-            if (data.user.role === "admin") {
-                saveAdminSession({
-                    id: data.user.id || null,
-                    name: data.user.name || "",
-                    email: data.user.email || "",
-                    photo: data.user.photo || "",
-                    token: data.token || "",
-                });
-
-                await Swal.fire({
-                    ...swalBase,
-                    icon: "success",
-                    title: "Welcome Back!",
-                    text: `Hello ${data.user.name || "Admin"} 👋`,
-                    timer: 1200,
-                    showConfirmButton: false,
-                });
-
-                navigate("/admin/dashboard", { replace: true });
-                return;
+            if (data.user.role !== "admin") {
+                clearSession();
+                throw new Error("This login is for administrators only.");
             }
 
-            saveClientSession({
+            saveAdminSession({
                 id: data.user.id || null,
                 name: data.user.name || "",
                 email: data.user.email || "",
@@ -263,33 +142,15 @@ function Login() {
                 ...swalBase,
                 icon: "success",
                 title: "Welcome Back!",
-                text: `Hello ${data.user.name || "User"} 👋`,
+                text: `Hello ${data.user.name || "Admin"} 👋`,
                 timer: 1200,
                 showConfirmButton: false,
             });
 
-            navigate(getRedirectAfterLogin("client"), { replace: true });
+            navigate("/admin/dashboard", { replace: true });
         } catch (err) {
             showErrorPopup(err.message || "Login failed. Please try again.");
         } finally {
-            setIsLoading(false);
-        }
-    };
-
-    const handleGoogleLogin = async () => {
-        try {
-            setIsLoading(true);
-
-            try {
-                const result = await signInWithPopup(auth, googleProvider);
-                await finishGoogleLogin(result.user);
-            } catch (popupErr) {
-                console.error("Google popup login error:", popupErr);
-                await signInWithRedirect(auth, googleProvider);
-            }
-        } catch (err) {
-            console.error("Google login error:", err);
-            showErrorPopup(err.message || "Google login failed.");
             setIsLoading(false);
         }
     };
@@ -533,7 +394,7 @@ function Login() {
                                 variants={itemVariants}
                                 className="mt-5 max-w-lg text-lg leading-8 text-white/78"
                             >
-                                Sign in to manage bookings, quotations, client services,
+                                Sign in as an administrator to manage bookings, quotations,
                                 payments, and catering operations in one premium workspace.
                             </motion.p>
                         </div>
@@ -557,13 +418,13 @@ function Login() {
                                 </div>
 
                                 <p className="text-xs font-black uppercase tracking-[0.24em] text-[#d4af37] sm:text-sm">
-                                    Sign In
+                                    Admin Sign In
                                 </p>
                                 <h2 className="mt-2 text-3xl font-black leading-tight text-[#0f172a] sm:text-4xl">
-                                    Access Your Account
+                                    Access the Admin Portal
                                 </h2>
                                 <p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">
-                                    Login to continue to the catering management system.
+                                    This secure login is for authorized administrators only.
                                 </p>
                             </motion.div>
 
@@ -582,7 +443,7 @@ function Login() {
                                         type="email"
                                         name="login_email"
                                         autoComplete="off"
-                                        placeholder="Enter your email"
+                                        placeholder="Enter your admin email"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                         className="w-full min-w-0 rounded-2xl border border-[#0f4d3c]/15 bg-white/85 px-4 py-3.5 text-sm text-[#0f172a] shadow-sm placeholder:text-slate-400 caret-[#0f4d3c] outline-none transition focus:border-[#d4af37] focus:bg-white focus:ring-4 focus:ring-[#d4af37]/15 sm:text-base"
@@ -659,49 +520,6 @@ function Login() {
                                 </motion.button>
                             </motion.form>
 
-                            <motion.div variants={itemVariants} className="relative my-6">
-                                <div className="absolute inset-0 flex items-center">
-                                    <div className="w-full border-t border-slate-200" />
-                                </div>
-                                <div className="relative flex justify-center">
-                                    <span className="bg-[#fffdf7] px-3 text-sm text-slate-400">
-                                        or continue with
-                                    </span>
-                                </div>
-                            </motion.div>
-
-                            <motion.button
-                                variants={itemVariants}
-                                whileHover={{ scale: 1.01, y: -2 }}
-                                whileTap={{ scale: 0.98 }}
-                                type="button"
-                                onClick={handleGoogleLogin}
-                                disabled={isLoading}
-                                className="flex w-full items-center justify-center gap-3 rounded-2xl border border-[#0f4d3c]/15 bg-white/90 px-4 py-3.5 font-semibold text-slate-700 shadow-sm transition hover:border-[#d4af37]/70 hover:bg-white hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-70"
-                            >
-                                <svg className="h-5 w-5" viewBox="0 0 48 48" aria-hidden="true">
-                                    <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.659 32.657 29.219 36 24 36c-6.627 0-12-5.373-12-12S17.373 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.278 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917Z" />
-                                    <path fill="#FF3D00" d="M6.306 14.691 12.88 19.51C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.278 4 24 4c-7.682 0-14.347 4.337-17.694 10.691Z" />
-                                    <path fill="#4CAF50" d="M24 44c5.176 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.143 35.091 26.715 36 24 36c-5.198 0-9.625-3.317-11.288-7.946l-6.525 5.025C9.5 39.556 16.227 44 24 44Z" />
-                                    <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.05 12.05 0 0 1-4.084 5.57h.003l6.19 5.238C36.972 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917Z" />
-                                </svg>
-                                Continue with Gmail
-                            </motion.button>
-
-                            <motion.div
-                                variants={itemVariants}
-                                className="mt-6 text-center"
-                            >
-                                <p className="text-sm text-slate-500">
-                                    Don&apos;t have an account?{" "}
-                                    <Link
-                                        to="/register"
-                                        className="font-bold text-[#b99117] transition hover:text-[#0f4d3c]"
-                                    >
-                                        Register here
-                                    </Link>
-                                </p>
-                            </motion.div>
                         </div>
                     </motion.div>
                 </motion.div>

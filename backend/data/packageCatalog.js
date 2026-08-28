@@ -1,0 +1,55 @@
+const packageCatalog = [
+    ["basic-wedding", "Basic Wedding Package", "Wedding", 58000, 100],
+    ["enhanced-wedding", "Enhanced Wedding Package", "Wedding", 65000, 100],
+    ["premium-wedding", "Premium Wedding Package", "Wedding", 75000, 100],
+    ["elite-wedding", "Elite Wedding Package", "Wedding", 82000, 100],
+    ["ultimate-wedding", "Ultimate Wedding Package", "Wedding", 90000, 100],
+    ["premium-kiddie", "Premium Kiddie Party Package", "Birthday", 88000, 100],
+    ["ultimate-kiddie", "Ultimate Kiddie Party Package", "Birthday", 75000, 100],
+    ["supreme-kiddie", "Supreme Kiddie Party Package", "Birthday", 52000, 100],
+    ["classic-kiddie", "Classic Kiddie Party Package", "Birthday", 40000, 100],
+    ["supreme-christening", "Supreme Christening Package", "Christening", 81000, 100],
+    ["deluxe-christening", "Deluxe Christening Package", "Christening", 53000, 100],
+    ["diamond-debut", "Diamond Debut Package", "Debut", 135000, 100],
+    ["platinum-debut", "Platinum Debut Package", "Debut", 120000, 100],
+    ["gold-debut", "Gold Debut Package", "Debut", 105000, 100],
+    ["classic-debut", "Classic Debut Package", "Debut", 62000, 100],
+].map(([id, title, group, price, includedPax]) => ({
+    id,
+    title,
+    category: `${group} Package`,
+    packageGroup: group,
+    pax: `${includedPax} pax`,
+    price,
+    pricingType: "fixed",
+    ratePerPax: null,
+    includedPax,
+    features: [],
+}));
+
+const addOnCatalog = [
+    ["addon-lights-sounds", "Lights and Sounds", 4000],
+    ["addon-host", "Host", 3500],
+    ["addon-cake", "Cake", 2000],
+    ["addon-photo", "Photo", 5000],
+    ["addon-photo-video", "Photo Video", 15000],
+    ["addon-sde", "SDE", 27000],
+    ["addon-clown", "Clown", 3000],
+].map(([id, title, price]) => ({
+    id,
+    title,
+    category: "Add-on Service",
+    packageGroup: "Add-on",
+    pax: null,
+    price,
+    pricingType: "fixed",
+    ratePerPax: null,
+    includedPax: null,
+    features: [],
+}));
+
+module.exports = {
+    packageCatalog,
+    addOnCatalog,
+    allCatalogItems: [...packageCatalog, ...addOnCatalog],
+};

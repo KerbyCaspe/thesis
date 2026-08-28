@@ -1,4 +1,5 @@
 const db = require("../config/db");
+const { recordAuditLog } = require("../utils/auditLogger");
 
 function canManagePackages(req) {
     const role = String(req.user?.role || "").trim().toLowerCase();
@@ -23,6 +24,10 @@ function normalizePackage(row) {
         pax: row.pax,
         price: `₱${Number(row.price || 0).toLocaleString()}`,
         rawPrice: Number(row.price || 0),
+        pricingType: row.pricing_type || "fixed",
+        ratePerPax: row.rate_per_pax != null ? Number(row.rate_per_pax) : null,
+        includedPax:
+            row.included_pax != null ? Number(row.included_pax) : null,
         features,
         isActive: Boolean(row.is_active),
         showOnClient: Boolean(row.show_on_client),
@@ -104,6 +109,11 @@ function createPackageId(packageGroup) {
     const random = Math.random().toString(36).slice(2, 7);
 
     return `${groupSlug}-${Date.now()}-${random}`;
+}
+
+function parseIncludedPax(value) {
+    const match = String(value || "").match(/\d+/);
+    return match ? Number(match[0]) : null;
 }
 
 function getOrderCaseSql() {
@@ -235,12 +245,14 @@ exports.createPackage = (req, res) => {
                 package_group,
                 pax,
                 price,
+                pricing_type,
+                included_pax,
                 features,
                 is_active,
                 show_on_client
             )
         VALUES
-            (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (?, ?, ?, ?, ?, ?, ?, 'fixed', ?, ?, ?, ?)
     `;
 
     const values = [
@@ -251,12 +263,13 @@ exports.createPackage = (req, res) => {
         cleanPackageGroup,
         cleanPax || null,
         numericPrice,
+        parseIncludedPax(cleanPax),
         JSON.stringify(cleanFeatures),
         activeValue,
         showValue,
     ];
 
-    db.query(query, values, (err) => {
+    db.query(query, values, async (err) => {
         if (err) {
             console.error("Create package error:", err);
             return res.status(500).json({
@@ -264,6 +277,14 @@ exports.createPackage = (req, res) => {
                 error: err.message,
             });
         }
+
+        await recordAuditLog({
+            req,
+            action: "package.created",
+            entityType: "package",
+            entityId: packageId,
+            after: { title: cleanTitle, price: numericPrice, active: activeValue },
+        });
 
         return res.status(201).json({
             message: "Package created successfully",
@@ -342,6 +363,8 @@ exports.updatePackage = (req, res) => {
             package_group = ?,
             pax = ?,
             price = ?,
+            pricing_type = 'fixed',
+            included_pax = ?,
             features = ?,
             is_active = ?,
             show_on_client = ?
@@ -355,13 +378,14 @@ exports.updatePackage = (req, res) => {
         cleanPackageGroup,
         cleanPax || null,
         numericPrice,
+        parseIncludedPax(cleanPax),
         JSON.stringify(cleanFeatures),
         activeValue,
         showValue,
         id,
     ];
 
-    db.query(updateQuery, values, (err, result) => {
+    db.query(updateQuery, values, async (err, result) => {
         if (err) {
             console.error("Update package error:", err);
             return res.status(500).json({
@@ -375,6 +399,14 @@ exports.updatePackage = (req, res) => {
                 message: "Package not found",
             });
         }
+
+        await recordAuditLog({
+            req,
+            action: "package.updated",
+            entityType: "package",
+            entityId: id,
+            after: { title: cleanTitle, price: numericPrice, active: activeValue },
+        });
 
         return res.status(200).json({
             message: "Package updated successfully",
@@ -408,7 +440,7 @@ exports.updatePackageStatus = (req, res) => {
         WHERE id = ?
     `;
 
-    db.query(query, [activeValue, showValue, id], (err, result) => {
+    db.query(query, [activeValue, showValue, id], async (err, result) => {
         if (err) {
             console.error("Update package status error:", err);
             return res.status(500).json({
@@ -422,6 +454,14 @@ exports.updatePackageStatus = (req, res) => {
                 message: "Package not found",
             });
         }
+
+        await recordAuditLog({
+            req,
+            action: "package.status_updated",
+            entityType: "package",
+            entityId: id,
+            after: { active: activeValue, showOnClient: showValue },
+        });
 
         return res.status(200).json({
             message: "Package status updated successfully",
@@ -444,7 +484,7 @@ exports.archivePackage = (req, res) => {
         WHERE id = ?
     `;
 
-    db.query(query, [id], (err, result) => {
+    db.query(query, [id], async (err, result) => {
         if (err) {
             console.error("Archive package error:", err);
             return res.status(500).json({
@@ -458,6 +498,14 @@ exports.archivePackage = (req, res) => {
                 message: "Package not found",
             });
         }
+
+        await recordAuditLog({
+            req,
+            action: "package.archived",
+            entityType: "package",
+            entityId: id,
+            after: { active: false, showOnClient: false },
+        });
 
         return res.status(200).json({
             message: "Package archived successfully",

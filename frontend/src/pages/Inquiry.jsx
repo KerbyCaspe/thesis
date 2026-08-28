@@ -121,9 +121,6 @@ function Inquiry() {
                     <Link to="/packages" className="hover:text-yellow-400 transition">
                         Packages
                     </Link>
-                    <Link to="/login" className="hover:text-yellow-400 transition">
-                        Login
-                    </Link>
                 </div>
             </nav>
 
